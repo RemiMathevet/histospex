@@ -76,16 +76,18 @@ famille par famille.
 
 | Méthode | Apprise ? | NuInsSeg | MoNuSeg | PanNuke (pli 3) |
 |---|---|---|---|---|
-| **DimDet** (v0.4) | non | 0,70 | 0,78 | 0,70 |
+| **DimDet** (v0.8, actuelle) | non | 0,72 | 0,80 | 0,72 |
+| DimDet v0.4 | non | 0,70 | 0,78 | 0,70 |
 | QuPath (réglages par défaut) | non | 0,60 | 0,77 | 0,66 |
 | HistomicsTK (réglages du tutoriel) | non | 0,49 | 0,55 | 0,56 |
 | StarDist | oui | 0,59 | 0,87 | 0,74 |
 | Cellpose-SAM | oui | **0,91** | **0,91** | **0,83** |
 
 Pour détecter des noyaux et rien d'autre, prenez Cellpose : il en trouve plus et les dessine mieux. Le détecteur de
-DimDet sert à mesurer les noyaux sans modèle appris. StarDist a été entraîné sur les images de MoNuSeg, ce qui
-l'avantage sur ce jeu ; un seuil de DimDet a été choisi sur PanNuke, ce qui avantage DimDet sur celui-là. Le détecteur a changé depuis ce banc (il en est à la v0.8) : relancer le banc avant de citer ces
-chiffres pour la version actuelle.
+DimDet sert à mesurer les noyaux sans modèle appris. La ligne v0.4 est la comparaison équitable :
+son seul seuil réglé a été choisi sur PanNuke, et les deux autres jeux n'ont servi qu'à vérifier. Les réglages suivants ont été
+choisis en regardant les trois jeux : la ligne v0.8 est donc sans doute un peu optimiste. StarDist a été entraîné sur les images
+de MoNuSeg, ce qui l'avantage sur ce jeu.
 
 **Stabilité entre scanners**, sur PLISM (même tissu, 7 scanners) : l'échelle commune (`echelle.py`) fait passer de 62 à 162
 le nombre de dimensions stables (au moins 0,8 de la variance expliquée par le tissu), et de 115 à 57 celui des

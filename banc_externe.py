@@ -6,7 +6,7 @@ Jeux (dossier BANC_NOYAUX, banc_externe_installer.sh ; mesure seulement, pas de 
             malpighiens ≈ 85 px = 12 µm. ;
   pannuke   pli 3, au plus 60 patchs 256² par tissu (19 tissus), 0,25 µm/px, types de noyaux (5) ;
   monuseg   44 images 1000², 0,25 µm/px (StarDist H&E est entraîné sur MoNuSeg : biais signalé).
-Méthodes : dimdet (noyaux.py v0.3), dimdet_ancien (seuil d'Otsu de dims_determ, via semis), qupath (0.7.1, détection
+Méthodes : dimdet (noyaux.py), dimdet_ancien (seuil d'Otsu de dims_determ, via semis), qupath (0.7.1, détection
 de cellules par partage des eaux, réglages par défaut H&E, noyaux seuls, qupath_noyaux.groovy), histomicstk (tutoriel
 officiel : déconvolution, cDoG, max_clustering ; rayons convertis en µm ; avant-plan par Otsu sur le canal H au lieu du
 seuil fixe 60, qui échoue sur les images pâles), stardist (2D_versatile_he, image remise à
