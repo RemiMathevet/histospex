@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use DimDet, please cite it as below."
-title: "DimDet: deterministic, named histology measurements for H&E and HES tiles"
+message: "If you use Histospex, please cite it as below."
+title: "Histospex: deterministic, named histology measurements for H&E and HES tiles"
 type: software
 authors:
   - family-names: Mathevet

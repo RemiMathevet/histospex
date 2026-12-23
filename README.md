@@ -1,10 +1,13 @@
 ***English** | [Français](README.fr.md)*
 
-# DimDet
+# Histospex
 
-**Deterministic histology dimensions.** From one H&E or HES tile, DimDet computes 835 named measurements: color,
+**Deterministic histology dimensions.** From one H&E or HES tile, Histospex computes 835 named measurements: color,
 texture, empty spaces, nuclei, fibers, spatial layout, compartments, pigment. No neural network, no training: each value
 is a formula you can read, check and explain to a pathologist.
+
+The name comes from the Latin *-spex*, one who looks, as in *haruspex*. The code calls the measurements *DimDet*, from the French
+*dimensions déterministes*.
 
 ![Nuclei found on a public GTEx kidney tile](exemple/gtex_rein_noyaux.jpg)
 
@@ -74,14 +77,14 @@ Symmetric by design: rotating or mirroring the tile should not change the values
 
 | Method | Learned? | NuInsSeg | MoNuSeg | PanNuke (fold 3) |
 |---|---|---|---|---|
-| **DimDet** (v0.8, current) | no | 0.72 | 0.80 | 0.72 |
-| DimDet v0.4 | no | 0.70 | 0.78 | 0.70 |
+| **Histospex** (v0.8, current) | no | 0.72 | 0.80 | 0.72 |
+| Histospex v0.4 | no | 0.70 | 0.78 | 0.70 |
 | QuPath (default settings) | no | 0.60 | 0.77 | 0.66 |
 | HistomicsTK (tutorial settings) | no | 0.49 | 0.55 | 0.56 |
 | StarDist | yes | 0.59 | 0.87 | 0.74 |
 | Cellpose-SAM | yes | **0.91** | **0.91** | **0.83** |
 
-If you only need nuclei, use Cellpose: it finds more of them and draws better contours. DimDet's detector is there to
+If you only need nuclei, use Cellpose: it finds more of them and draws better contours. Histospex's detector is there to
 measure nuclei without a learned model. The v0.4 row is the fair comparison: its only
 tuned threshold was chosen on PanNuke, and the other two sets were used only for checking. Later settings were chosen while looking at
 all three sets, so the v0.8 row is probably a little optimistic. StarDist was trained on MoNuSeg images, which favors it there.

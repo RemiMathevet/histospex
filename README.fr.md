@@ -1,10 +1,13 @@
 *[English](README.md) | **Français***
 
-# DimDet
+# Histospex
 
-**Des dimensions d'histologie déterministes.** À partir d'une tuile H&E ou HES, DimDet calcule 835 mesures nommées :
+**Des dimensions d'histologie déterministes.** À partir d'une tuile H&E ou HES, Histospex calcule 835 mesures nommées :
 couleur, texture, vides, noyaux, fibres, disposition, compartiments, pigment. Pas de réseau de neurones, pas
 d'apprentissage : chaque valeur est une formule qu'on peut lire, vérifier et expliquer à un pathologiste.
+
+Le nom vient du latin *-spex*, celui qui regarde, comme dans *haruspex*. Dans le code, les mesures s'appellent des *DimDet*,
+pour « dimensions déterministes ».
 
 ![Noyaux trouvés sur une tuile publique de rein GTEx](exemple/gtex_rein_noyaux.jpg)
 
@@ -76,15 +79,15 @@ famille par famille.
 
 | Méthode | Apprise ? | NuInsSeg | MoNuSeg | PanNuke (pli 3) |
 |---|---|---|---|---|
-| **DimDet** (v0.8, actuelle) | non | 0,72 | 0,80 | 0,72 |
-| DimDet v0.4 | non | 0,70 | 0,78 | 0,70 |
+| **Histospex** (v0.8, actuelle) | non | 0,72 | 0,80 | 0,72 |
+| Histospex v0.4 | non | 0,70 | 0,78 | 0,70 |
 | QuPath (réglages par défaut) | non | 0,60 | 0,77 | 0,66 |
 | HistomicsTK (réglages du tutoriel) | non | 0,49 | 0,55 | 0,56 |
 | StarDist | oui | 0,59 | 0,87 | 0,74 |
 | Cellpose-SAM | oui | **0,91** | **0,91** | **0,83** |
 
 Pour détecter des noyaux et rien d'autre, prenez Cellpose : il en trouve plus et les dessine mieux. Le détecteur de
-DimDet sert à mesurer les noyaux sans modèle appris. La ligne v0.4 est la comparaison équitable :
+Histospex sert à mesurer les noyaux sans modèle appris. La ligne v0.4 est la comparaison équitable :
 son seul seuil réglé a été choisi sur PanNuke, et les deux autres jeux n'ont servi qu'à vérifier. Les réglages suivants ont été
 choisis en regardant les trois jeux : la ligne v0.8 est donc sans doute un peu optimiste. StarDist a été entraîné sur les images
 de MoNuSeg, ce qui l'avantage sur ce jeu.
