@@ -104,6 +104,18 @@ so check stability on your own scanners.
 - **`debris` does not find debris one by one.** Its docstring documents that failure.
 - **Very pale matrix** (such as Wharton's jelly) can be read as empty.
 
+## Roadmap
+
+- **Tile size as a parameter.** Today you choose the tile you pass in, and object counts depend on its size, so never mix two sizes in
+  one analysis. Next: large tiles with an overlapping margin, so that objects cut by a tile edge are measured whole and results
+  no longer depend on the tiling.
+- **Object graphs.** Nuclei, lumens, glands, vessels and tissue regions as nodes of one graph per slide, linked by what
+  contains, touches, surrounds or borders what, and nested across magnifications. A first prototype linked 452,000 nuclei on a
+  whole GTEx kidney slide in six and a half minutes. It is not in this repository yet: the measurements to draw from the graph
+  remain to be defined and tested.
+
+No dates: each item ships once it is measured on public data.
+
 ## Tests
 
 ```bash

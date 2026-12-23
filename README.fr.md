@@ -107,6 +107,18 @@ vérifier sur vos propres scanners.
 - **`debris` ne trouve pas les débris un par un.** L'en-tête du fichier documente cet échec.
 - **Une matrice très pâle** (la gelée de Wharton, par exemple) peut être lue comme du vide.
 
+## Feuille de route
+
+- **Taille de tuile en paramètre.** Aujourd'hui, on choisit la tuile qu'on donne, et les comptes d'objets dépendent de sa
+  taille : ne jamais mélanger deux tailles dans une analyse. Ensuite : de grandes tuiles avec une marge de recouvrement, pour que
+  les objets coupés par un bord soient mesurés entiers et que le résultat ne dépende plus du découpage.
+- **Graphes d'objets.** Noyaux, lumières, glandes, vaisseaux et régions deviennent les nœuds d'un graphe par lame, reliés par ce
+  qui contient, touche, entoure ou borde, et emboîtés d'un grossissement à l'autre. Un premier prototype a relié 452 000 noyaux
+  sur une lame entière de rein GTEx en six minutes et demie. Il n'est pas encore dans ce dépôt : les mesures à tirer du graphe
+  restent à définir et à tester.
+
+Pas de date : chaque étape sort quand elle est mesurée sur des données publiques.
+
 ## Tests
 
 ```bash
