@@ -114,6 +114,14 @@ so check stability on your own scanners.
   whole GTEx kidney slide in six and a half minutes. It is not in this repository yet: the measurements to draw from the graph
   remain to be defined and tested.
 
+Further away:
+
+- **Compare with histopathology vision transformers.** Canonical correlation analysis (CCA) between these measurements and the
+  embeddings of such models, in both directions: what the models see that we describe poorly, hence which measurements are
+  missing; and what the models' own dimensions mean, in named terms.
+- **Prune.** Remove the measurements that turn out useless or redundant. Until then, all 835 stay.
+- **Distill the measurements into a vision transformer.** A neural network trained to imitate formulas: mostly for fun.
+
 No dates: each item ships once it is measured on public data.
 
 ## Tests

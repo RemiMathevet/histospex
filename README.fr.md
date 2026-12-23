@@ -117,6 +117,14 @@ vérifier sur vos propres scanners.
   sur une lame entière de rein GTEx en six minutes et demie. Il n'est pas encore dans ce dépôt : les mesures à tirer du graphe
   restent à définir et à tester.
 
+Plus loin :
+
+- **Comparer aux ViT d'histopathologie.** Une analyse canonique des corrélations (CCA) entre ces mesures et les vecteurs de ces
+  modèles, dans les deux sens : ce que les modèles voient et que nous décrivons mal, donc les mesures qui manquent ; et ce que
+  veulent dire leurs propres dimensions, avec des mots.
+- **Élaguer.** Retirer les mesures qui se révèlent inutiles ou redondantes. D'ici là, les 835 restent.
+- **Distiller les mesures dans un ViT.** Un réseau de neurones entraîné à imiter des formules : surtout pour la blague.
+
 Pas de date : chaque étape sort quand elle est mesurée sur des données publiques.
 
 ## Tests
