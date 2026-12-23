@@ -1,0 +1,114 @@
+*[English](README.md) | **Français***
+
+# DimDet
+
+**Des dimensions d'histologie déterministes.** À partir d'une tuile H&E ou HES, DimDet calcule 835 mesures nommées :
+couleur, texture, vides, noyaux, fibres, disposition, compartiments, pigment. Pas de réseau de neurones, pas
+d'apprentissage : chaque valeur est une formule qu'on peut lire, vérifier et expliquer à un pathologiste.
+
+![Noyaux trouvés sur une tuile publique de rein GTEx](exemple/gtex_rein_noyaux.jpg)
+
+*Cortex rénal, GTEx, H&E, 224 µm de large. Contours de `noyaux.py` : bleu = petit, rond et sombre (classe de forme
+« lympho » : ici, beaucoup sont des noyaux de tubules), vert = fusiforme, orange = grand, jaune = aucun de ces types.*
+
+**Statut : code de recherche.** Ce n'est pas un dispositif médical, et rien n'est validé pour le diagnostic.
+`dims_catalogue.py` décrit chaque dimension en une ligne.
+
+## Essayer
+
+```bash
+pip install -r requirements.txt
+python exemple.py
+```
+
+L'exemple mesure la tuile publique de `exemple/` et écrit `sorties/exemple.csv` (famille, dimension, valeur, raison si
+absente) et `sorties/exemple_noyaux.png`. Compter quelques secondes sur un cœur. Testé avec Python 3.12.
+
+## Mesurer sa propre tuile
+
+```python
+import numpy as np, chroma, echelle, dims_tuile, noyaux
+
+cal = chroma.auto_calibrate([vignette])       # lame HES : vignette(s) RGB uint8 de la lame, en tableaux numpy
+N, I0 = echelle.de_calib(cal)                 # concentrations des colorants, à une échelle commune à toutes les lames
+
+def niveau(t):                                # niveau nucléaire d'une tuile
+    d = N.decompose(t, I0)
+    return noyaux.niveau_patch(d["H"], d["T"] > 0.05)
+ref_lame = np.nanmedian([niveau(t) for t in tuiles])     # niveau nucléaire de la LAME : au moins 100 tuiles de tissu
+
+f = dims_tuile.toutes(N, tuile, mpp, I0, ref_lame)       # dict : nom de la dimension -> valeur
+```
+
+- **Lames H&E :** calibrer avec `calibrate_he(vignette)` de [ChromaV2](https://github.com/RemiMathevet/ChromaV2), version
+  2.4 ou plus. `echelle.de_calib` lit directement sa sortie.
+- **Taille de tuile :** au moins 224 µm de large (448 px à 0,5 µm/px). En dessous, les comptes d'objets dépendent du
+  cadrage.
+- **Résolution :** de 0,25 à 2 µm/px. Certaines dimensions n'existent qu'en résolution fine.
+- **Une valeur absente est une information.** `absences.raisons` dit pourquoi une dimension vaut NaN : résolution, safran
+  absent d'une H&E, compartiment absent, objet absent.
+- **Placenta :** `placenta.placenta` mesure par zone (espace intervilleux, vaisseau, trophoblaste, stroma). Il faut lui
+  fournir la carte des villosités.
+
+## Ce qui est mesuré
+
+| Famille | Dimensions | Ce qu'elle décrit |
+|---|---|---|
+| `regions` (`dims_determ.py`) | 54 | couleur, texture, noyaux et vaisseaux simples |
+| `noyaux` | 33 | les noyaux un par un : densité, taille, forme, chromatine |
+| `noyaux_contexte` | 35 | les noyaux dans leur compartiment, polarité, couches, palissades |
+| `marques` | 12 | des noyaux voisins se ressemblent-ils ? |
+| `semis` | 43 | disposition des noyaux : espacement, ordre, mélange |
+| `compartiments`, `compartiments_fins` | 192 | vide, cellulaire, fibreux, amorphe ; lumières, graisse, vaisseaux, tissu lâche |
+| `objets` | 52 | formes de ces régions, contacts et emboîtements |
+| `anneaux` | 45 | objets ronds à centre distinct : glandes, tubes, follicules |
+| `pavage` | 96 | loges fermées par une paroi |
+| `tourbillons`, `courbure` | 103 | orientation des fibres, tourbillons, flexion, ondulation |
+| `energie`, `polarite`, `couplage` | 156 | détail par échelle et par colorant, points denses contre trous pâles, superposition des colorants |
+| `debris`, `pigment`, `globules` | 14 | débris nucléaires, pigment brun, globules rouges libres |
+
+Symétriques par construction : tourner ou retourner la tuile ne doit pas changer les valeurs. Les tests le vérifient
+famille par famille.
+
+## Est-ce que ça marche ?
+
+**Détecteur de noyaux**, sur des jeux publics annotés (centres appariés à moins de 4 µm, score F1 ; `banc_externe.py`) :
+
+| Méthode | Apprise ? | NuInsSeg | MoNuSeg | PanNuke (pli 3) |
+|---|---|---|---|---|
+| **DimDet** (v0.4) | non | 0,70 | 0,78 | 0,70 |
+| QuPath (réglages par défaut) | non | 0,60 | 0,77 | 0,66 |
+| HistomicsTK (réglages du tutoriel) | non | 0,49 | 0,55 | 0,56 |
+| StarDist | oui | 0,59 | 0,87 | 0,74 |
+| Cellpose-SAM | oui | **0,91** | **0,91** | **0,83** |
+
+Pour détecter des noyaux et rien d'autre, prenez Cellpose : il en trouve plus et les dessine mieux. Le détecteur de
+DimDet sert à mesurer les noyaux sans modèle appris. StarDist a été entraîné sur les images de MoNuSeg, ce qui
+l'avantage sur ce jeu ; un seuil de DimDet a été choisi sur PanNuke, ce qui avantage DimDet sur celui-là. Le détecteur a changé depuis ce banc (il en est à la v0.8) : relancer le banc avant de citer ces
+chiffres pour la version actuelle.
+
+**Stabilité entre scanners**, sur PLISM (même tissu, 7 scanners) : l'échelle commune (`echelle.py`) fait passer de 62 à 162
+le nombre de dimensions stables (au moins 0,8 de la variance expliquée par le tissu), et de 115 à 57 celui des
+instables (moins de 0,5). Les autres sont entre les deux ou ne se mesurent pas sur ce jeu : à
+vérifier sur vos propres scanners.
+
+## Limites connues
+
+- **Certains seuils ont été posés sur un jeu interne et non publié de placentas HES :** globules rouges, noyaux de type
+  lymphocytaire, pigment. Sur un autre organe, ce sont des points de départ.
+- **Sur H&E, un tissu riche en éosine** (muscle, tubules rénaux, colloïde) peut être pris pour des globules rouges. Les
+  dimensions de vaisseaux de `regions` n'y sont pas fiables.
+- **Une classe de forme n'est pas un type cellulaire.** « Lympho » veut dire petit, rond et sombre.
+- **`debris` ne trouve pas les débris un par un.** L'en-tête du fichier documente cet échec.
+- **Une matrice très pâle** (la gelée de Wharton, par exemple) peut être lue comme du vide.
+
+## Tests
+
+```bash
+for t in test_*.py dims_determ.py dims_tuile.py echelle.py chroma.py rapide.py; do python "$t" || echo "ÉCHEC $t"; done
+```
+
+## Licence et crédits
+
+Code : Apache 2.0, copyright 2026 Rémi Mathevet. L'image d'exemple vient de GTEx, CC BY 4.0 : voir [NOTICE](NOTICE).
+Développé avec l'assistance de Claude (Anthropic).

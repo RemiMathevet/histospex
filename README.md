@@ -1,0 +1,111 @@
+***English** | [Français](README.fr.md)*
+
+# DimDet
+
+**Deterministic histology dimensions.** From one H&E or HES tile, DimDet computes 835 named measurements: color,
+texture, empty spaces, nuclei, fibers, spatial layout, compartments, pigment. No neural network, no training: each value
+is a formula you can read, check and explain to a pathologist.
+
+![Nuclei found on a public GTEx kidney tile](exemple/gtex_rein_noyaux.jpg)
+
+*Kidney cortex, GTEx, H&E, 224 µm wide. Contours come from `noyaux.py`: blue = small, round and dark ("lympho" shape
+class: here many are tubular nuclei), green = spindle, orange = large, yellow = none of these.*
+
+**Status: research code.** Not a medical device, not validated for diagnosis. The code, its comments and the dimension
+names are in French; `dims_catalogue.py` describes every dimension in one line.
+
+## Try it
+
+```bash
+pip install -r requirements.txt
+python exemple.py
+```
+
+This measures the public tile in `exemple/` and writes `sorties/exemple.csv` (family, dimension, value, reason when
+missing) and `sorties/exemple_noyaux.png`. It takes a few seconds on one core. Tested with Python 3.12.
+
+## Measure your own tile
+
+```python
+import numpy as np, chroma, echelle, dims_tuile, noyaux
+
+cal = chroma.auto_calibrate([thumb])          # HES slide: RGB uint8 thumbnail(s) of the slide, as numpy arrays
+N, I0 = echelle.de_calib(cal)                 # stain concentrations on a scale shared by all slides
+
+def niveau(t):                                # nuclear level of one tile
+    d = N.decompose(t, I0)
+    return noyaux.niveau_patch(d["H"], d["T"] > 0.05)
+ref_lame = np.nanmedian([niveau(t) for t in tiles])      # nuclear level of the SLIDE: use at least 100 tissue tiles
+
+f = dims_tuile.toutes(N, tile, mpp, I0, ref_lame)        # dict: dimension name -> value
+```
+
+- **H&E slides:** calibrate with `calibrate_he(thumb)` from [ChromaV2](https://github.com/RemiMathevet/ChromaV2) 2.4 or
+  later. `echelle.de_calib` reads its output directly.
+- **Tile size:** at least 224 µm wide (448 px at 0.5 µm/px). Below that, object counts depend on the framing.
+- **Resolution:** 0.25 to 2 µm/px. Some dimensions only exist at fine resolution.
+- **Missing values are informative.** `absences.raisons` says why a dimension is NaN: wrong resolution, no saffron on an
+  H&E, compartment absent, object absent.
+- **Placenta:** `placenta.placenta` measures by zone (intervillous space, vessel, trophoblast, stroma). You must provide
+  the villus map.
+
+## What is measured
+
+| Family | Dimensions | What it describes |
+|---|---|---|
+| `regions` (`dims_determ.py`) | 54 | color, texture, simple nuclei and vessels |
+| `noyaux` | 33 | nuclei one by one: density, size, shape, chromatin |
+| `noyaux_contexte` | 35 | nuclei within their compartment, polarity, layers, palisades |
+| `marques` | 12 | do neighboring nuclei look alike? |
+| `semis` | 43 | spatial layout of nuclei: spacing, order, mixing |
+| `compartiments`, `compartiments_fins` | 192 | empty, cellular, fibrous, amorphous; lumens, fat, vessels, loose tissue |
+| `objets` | 52 | shapes of these regions and how they touch or surround each other |
+| `anneaux` | 45 | round objects with a distinct center: glands, tubules, follicles |
+| `pavage` | 96 | cells or lobules closed by walls |
+| `tourbillons`, `courbure` | 103 | fiber orientation, whorls, bending, waviness |
+| `energie`, `polarite`, `couplage` | 156 | detail per scale and stain, dense dots versus pale holes, how stains overlap |
+| `debris`, `pigment`, `globules` | 14 | nuclear debris, brown pigment, free red cells |
+
+Symmetric by design: rotating or mirroring the tile should not change the values. The tests check this family by family.
+
+## How good is it?
+
+**Nucleus detector**, on public annotated sets (centers matched within 4 µm, F1 score; `banc_externe.py`):
+
+| Method | Learned? | NuInsSeg | MoNuSeg | PanNuke (fold 3) |
+|---|---|---|---|---|
+| **DimDet** (v0.4) | no | 0.70 | 0.78 | 0.70 |
+| QuPath (default settings) | no | 0.60 | 0.77 | 0.66 |
+| HistomicsTK (tutorial settings) | no | 0.49 | 0.55 | 0.56 |
+| StarDist | yes | 0.59 | 0.87 | 0.74 |
+| Cellpose-SAM | yes | **0.91** | **0.91** | **0.83** |
+
+If you only need nuclei, use Cellpose: it finds more of them and draws better contours. DimDet's detector is there to
+measure nuclei without a learned model. StarDist was trained on MoNuSeg images, which favors it there; one threshold of DimDet was chosen on
+PanNuke, which favors DimDet there. The detector has changed since this run (now v0.8); rerun the benchmark before quoting these numbers for the current version.
+
+**Stability across scanners**, on PLISM (same tissue, 7 scanners): putting all slides on the common scale (`echelle.py`)
+raised the number of stable dimensions (at least 0.8 of the variance explained by the tissue) from 62 to 162, and
+lowered the unstable ones (under 0.5) from 115 to 57. The rest lie in between or cannot be measured on that set,
+so check stability on your own scanners.
+
+## Known limits
+
+- **Some thresholds were set on an internal, unpublished set of placenta HES slides:** red cells, lymphocyte-like nuclei,
+  pigment. On other organs, treat these as starting points.
+- **On H&E, eosin-rich tissue** (muscle, kidney tubules, colloid) can be mistaken for red cells. The vessel dimensions of
+  `regions` are unreliable there.
+- **Shape classes are not cell types.** "Lympho" means small, round and dark.
+- **`debris` does not find debris one by one.** Its docstring documents that failure.
+- **Very pale matrix** (such as Wharton's jelly) can be read as empty.
+
+## Tests
+
+```bash
+for t in test_*.py dims_determ.py dims_tuile.py echelle.py chroma.py rapide.py; do python "$t" || echo "FAILED $t"; done
+```
+
+## License and credits
+
+Code: Apache 2.0, copyright 2026 Rémi Mathevet. The example image is from GTEx, CC BY 4.0: see [NOTICE](NOTICE).
+Developed with the assistance of Claude (Anthropic).

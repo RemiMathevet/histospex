@@ -1,0 +1,13 @@
+DimDet
+Copyright 2026 Rémi Mathevet
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Example image: exemple/gtex_rein.png and exemple/gtex_rein_noyaux.jpg
+  Source: GTEx whole slide image GTEX-14PN4-1725 (kidney cortex, H&E), distributed by the NCI Imaging Data Commons.
+  License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+  Dataset: https://doi.org/10.5281/zenodo.11099099
+  Changes: 448 x 448 pixel crop resampled to 0.5 um/px; nuclear contours drawn on the .jpg, enlarged twice.
+  We acknowledge the GTEx Consortium.
+  - GTEx Consortium. The Genotype-Tissue Expression (GTEx) project. Nat Genet. 2013;45(6):580-585.
+  - Fedorov A, et al. National Cancer Institute Imaging Data Commons: Toward Transparency, Reproducibility, and
+    Scalability in Imaging Artificial Intelligence. RadioGraphics. 2023;43(12):e230180.
