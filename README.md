@@ -2,7 +2,7 @@
 
 # Histospex
 
-**Deterministic histology dimensions.** From one H&E or HES tile, Histospex computes 835 named measurements: color,
+**Deterministic histology dimensions.** From one H&E or HES tile, Histospex computes 855 named measurements: color,
 texture, empty spaces, nuclei, fibers, spatial layout, compartments, pigment. No neural network, no training: each value
 is a formula you can read, check and explain to a pathologist.
 
@@ -25,7 +25,7 @@ python exemple.py
 ```
 
 This measures the public tile in `exemple/` and writes `sorties/exemple.csv` (family, dimension, value, reason when
-missing) and `sorties/exemple_noyaux.png`. It takes a few seconds on one core. Tested with Python 3.12.
+missing) and `sorties/exemple_noyaux.png`. It takes under a minute on one core. Tested with Python 3.12.
 
 ## Measure your own tile
 
@@ -65,9 +65,15 @@ f = dims_tuile.toutes(N, tile, mpp, I0, ref_lame)        # dict: dimension name 
 | `objets` | 52 | shapes of these regions and how they touch or surround each other |
 | `anneaux` | 45 | round objects with a distinct center: glands, tubules, follicles |
 | `pavage` | 96 | cells or lobules closed by walls |
+| `cercles` | 18 | walls lying in a circle around a point, closed or not |
 | `tourbillons`, `courbure` | 103 | fiber orientation, whorls, bending, waviness |
 | `energie`, `polarite`, `couplage` | 156 | detail per scale and stain, dense dots versus pale holes, how stains overlap |
+| `lamelles` | 2 | elastic lamellae (H&E, 0.5 µm/px or finer) |
 | `debris`, `pigment`, `globules` | 14 | nuclear debris, brown pigment, free red cells |
+
+**Default list.** `dims_v1.filtrer(f)` keeps 720 of the 855. The others are duplicates, change too much between scanners, or need
+a larger tile. `dims_v1.csv` gives the status, the reason and the agreement between scanners of every dimension;
+`ELAGAGE_V1.md` explains the rules (in French). At a center with a single scanner, `un_scanner=True` adds 46 dimensions.
 
 Symmetric by design: rotating or mirroring the tile should not change the values. The tests check this family by family.
 
@@ -77,8 +83,8 @@ Symmetric by design: rotating or mirroring the tile should not change the values
 
 | Method | Learned? | NuInsSeg | MoNuSeg | PanNuke (fold 3) |
 |---|---|---|---|---|
-| **Histospex** (v0.8, current) | no | 0.72 | 0.80 | 0.72 |
-| Histospex v0.4 | no | 0.70 | 0.78 | 0.70 |
+| **Histospex 1.0** | no | 0.72 | 0.80 | 0.72 |
+| Earlier detector (v0.4) | no | 0.70 | 0.78 | 0.70 |
 | QuPath (default settings) | no | 0.60 | 0.77 | 0.66 |
 | HistomicsTK (tutorial settings) | no | 0.49 | 0.55 | 0.56 |
 | StarDist | yes | 0.59 | 0.87 | 0.74 |
@@ -87,12 +93,15 @@ Symmetric by design: rotating or mirroring the tile should not change the values
 If you only need nuclei, use Cellpose: it finds more of them and draws better contours. Histospex's detector is there to
 measure nuclei without a learned model. The v0.4 row is the fair comparison: its only
 tuned threshold was chosen on PanNuke, and the other two sets were used only for checking. Later settings were chosen while looking at
-all three sets, so the v0.8 row is probably a little optimistic. StarDist was trained on MoNuSeg images, which favors it there.
+all three sets, so the 1.0 row is probably a little optimistic. StarDist was trained on MoNuSeg images, which favors it there.
 
 **Stability across scanners**, on PLISM (same tissue, 7 scanners): putting all slides on the common scale (`echelle.py`)
-raised the number of stable dimensions (at least 0.8 of the variance explained by the tissue) from 62 to 162, and
-lowered the unstable ones (under 0.5) from 115 to 57. The rest lie in between or cannot be measured on that set,
-so check stability on your own scanners.
+raised the number of stable dimensions (at least 0.8 of the variance explained by the tissue) from 100 to 179 at 0.5 µm/px and
+from 142 to 236 at 1 µm/px. Orientation, energy and color agree best; nuclear layout and closed walls agree least. Many dimensions
+cannot be judged on that set, so check stability on your own scanners.
+
+**Compared with vision transformers**, on 40 GTEx tissues (held-out donors, 1 µm/px): balanced accuracy 0.53, against 0.57 for
+DINOv2-S and 0.73 for H-optimus-0. Use an encoder to classify, and Histospex to say what is on the image.
 
 ## Known limits
 
@@ -102,7 +111,8 @@ so check stability on your own scanners.
   `regions` are unreliable there.
 - **Shape classes are not cell types.** "Lympho" means small, round and dark.
 - **`debris` does not find debris one by one.** Its docstring documents that failure.
-- **Very pale matrix** (such as Wharton's jelly) can be read as empty.
+- **Very pale matrix** (such as Wharton's jelly) is told from empty space by its soft edge. On H&E, a pale area with no edge inside
+  the tile is read as empty.
 
 ## Roadmap
 
@@ -119,7 +129,6 @@ Further away:
 - **Compare with histopathology vision transformers.** Canonical correlation analysis (CCA) between these measurements and the
   embeddings of such models, in both directions: what the models see that we describe poorly, hence which measurements are
   missing; and what the models' own dimensions mean, in named terms.
-- **Prune.** Remove the measurements that turn out useless or redundant. Until then, all 835 stay.
 - **Distill the measurements into a vision transformer.** A neural network trained to imitate formulas: mostly for fun.
 
 No dates: each item ships once it is measured on public data.

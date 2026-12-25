@@ -16,7 +16,7 @@ Filtres gaussiens et disques isotropes : invariance D4 vérifiée par test_energ
 """
 import numpy as np
 
-from tampon import canal, flou, garder, lisse, safran
+from tampon import canal, flou, garder, lisse, matiere, safran
 
 try:                                        # facultatif, comme dans chroma.py : sans lui, scikit-image (plus lent)
     from numba import njit
@@ -146,9 +146,9 @@ def energie(norm, img, mpp, I0=None, d=None):
     if s0 is not None and r0 is not None:
         bas_T, bas_E = En[("T", s0)] < ENERGIE_BASSE, En[("E", s0)] < ENERGIE_BASSE
         lisse = lambda c: Ent[(c, r0)] < ENT_BAS
-        f["vide_vrai_part"] = float(np.mean((T < T_VIDE) & lisse("T") & lisse("H") & lisse("E") & bas_T))
+        f["vide_vrai_part"] = float(np.mean((matiere(d, mpp) < T_VIDE) & lisse("T") & lisse("H") & lisse("E") & bas_T))
         f["matrice_homogene_part"] = float(np.mean((E >= E_MIN) & lisse("E") & bas_E))
         f["lache_texture_part"] = float(np.mean((T < T_PALE) & (Ent[("E", r0)] >= ENT_HAUT)))
-        tissu = T >= T_VIDE
+        tissu = matiere(d, mpp) >= T_VIDE
         f["nettete_globale"] = float(np.log10(np.median(En[("T", s0)][tissu]) + 1e-9)) if tissu.mean() > 0.05 else np.nan
     return f

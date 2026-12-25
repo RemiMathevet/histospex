@@ -44,6 +44,8 @@ Deux comptes de mottes valables dès x20 et sur les petits noyaux : noy_objets_p
 14 seuils) et noy_motte_unique_part (part des noyaux à 0 ou 1 pic de H). Ils servent aux polynucléaires neutrophiles (banc PUMA, mélanome, 320 PNN, champs exclus) : objets ajoutés à taille, forme,
 solidité, H et grain = +0,01 d'AUC contre lymphocytes, plasmocytes et histiocytes. La dimension la plus forte pour eux reste la
 solidité (noyau échancré). Trois dimensions de plus, tout le reste inchangé.
+v0.9 (23/12/2026) : plancher des germes relatif à la lame à tous les grossissements, sans exception à x5 et x10 ; le compte de noyaux ne
+dépend plus du gain de l'échelle commune. x20 et x40 inchangés (cf. seuil_germes).
 Structurants construits par distance (symétriques par rotation de 90°) : invariance D4 attendue, test_noyaux.py.
 
 Dimensions (préfixe noy_) ; échelle de validité :
@@ -79,10 +81,9 @@ LISSE_UM, LISSE_PX, SUPPR, MI_HAUTEUR = 0.5, 0.7, 0.9, 0.5
 # retouche sur NuInsSeg (0,678 → 0,695) et MoNuSeg (0,758 → 0,781), PQ inchangé (banc_externe.py regler)
 KAPPA, PLANCHER = 0.175, 0.2
 # plancher relatif au niveau nucléaire de la LAME (ref_lame = médiane, sur ses patchs, du p99 de H dans le tissu) :
-# 0,2 × ref_lame / H_REF, H_REF = niveau GTEx médian À LA MÊME ÉCHELLE (le p99 baisse avec le flou : 240 lames du banc,
-# x10 1,20, x20 1,34 ; x40 sans GTEx : valeur x20) ; une lame TCGA pâle (prostate : 0,39) garde ses noyaux pâles
-H_REF, REF_BORNES = {1.0: 1.20, 0.5: 1.34}, (0.2, 1.5)
-X10_PALE = 0.5   # x10 : plancher relatif à la lame seulement si ref_lame < X10_PALE × H_REF[1.0] (v0.6, cf. seuil_germes)
+# 0,2 × ref_lame / H_REF, H_REF = niveau GTEx médian à x20 (240 lames du banc), à tous les grossissements : ref_lame se mesure à x20 ;
+# une lame TCGA pâle (prostate : 0,39) garde ses noyaux pâles
+H_REF, REF_BORNES = 1.34, (0.2, 1.5)
 CUVETTE_UM, FUSION, TROU_MAX_UM2 = (1.5, 6.0), 0.9, 4.0
 # v0.2 (allongés du muscle tronqués, pâles et très gros noyaux mottés manqués)
 ALLONGE_UM = 10.0                 # contour jusqu'à max(2 r, 10 µm) du germe : noyaux de léiomyocyte de 15-25 µm
@@ -164,13 +165,11 @@ def seuil_germes(H, tissu, ref_lame=None, mpp=0.5):
     p50, p99 = np.percentile(H[tissu], [50, 99])
     pl = PLANCHER
     if ref_lame is not None and np.isfinite(ref_lame):
-        if mpp <= 0.5:                                      # x20 / x40 : relatif à la lame dans les deux sens
-            pl *= np.clip(ref_lame / H_REF[0.5], *REF_BORNES)
-        elif mpp <= 1.0 and ref_lame < X10_PALE * H_REF[1.0]:
-            # x10, lame bien plus pâle que GTEx seulement (v0.6). Sur un placenta HES pâle, le plancher absolu ne gardait que
-            # les noyaux sombres. Abaissé pour toute lame sous H_REF, il créait des germes sur le muscle GTEx (cytoplasme).
-            # ponytail : marche à X10_PALE, une lame vers 0,6 bascule ; une garde « éosine dense » la remplacerait.
-            pl *= max(ref_lame / H_REF[1.0], REF_BORNES[0])
+        # Même règle à tous les grossissements (v0.9, 23/12/2026). Avant : plancher fixe à x5, et à x10 sauf lame très pâle ; or
+        # l'échelle commune (echelle.py) multiplie H par un gain, pas un plancher fixe : une lame sombre (gain < 1) perdait ses noyaux.
+        # Relatif, le résultat ne dépend plus du gain. Banc GTEx, 240 champs, référence HAPPY lue à x20, échelle commune, F1
+        # fixe -> relatif : x5 0,56 -> 0,63 (gain < 0,7 : 0,34 -> 0,60) ; x10 0,772 -> 0,770, dont muscle 0,739 -> 0,723.
+        pl *= np.clip(ref_lame / H_REF, *REF_BORNES)
     return max(pl, KAPPA * (p99 - p50))
 
 
@@ -613,9 +612,8 @@ def segmentation(img, mpp, d, ref_lame=None):
 def noyaux(norm, img, mpp, I0=None, d=None, ref_lame=None):
     """-> dict des dimensions noy_* du patch (NaN hors de leur échelle de validité, ou faute de noyaux).
     ref_lame : niveau nucléaire de la lame (médiane des niveau_patch de ses patchs) ; sans lui, plancher absolu (calé sur
-    GTEx). H_REF est mesuré à l'échelle des tuiles ; un ref_lame mesuré à x20 convient aussi aux tuiles x10 :
-    rapport x10 / x20 médian 0,94 (50 reins GTEx), 0 à 2 noyaux d'écart par
-    tuile en médiane, aucune lame ne change de côté de X10_PALE."""
+    GTEx). ref_lame se mesure à x20 quel que soit le grossissement des tuiles ; mesuré à x10, il donne un plancher un peu plus bas
+    (rapport x10 / x20 médian 0,94 sur 50 reins GTEx)."""
     d = norm.decompose(img, I0) if d is None else d
     H, E, T = d["H"], d["E"], d["T"]
     f = {k: np.nan for k in noms()}

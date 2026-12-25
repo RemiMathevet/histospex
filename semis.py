@@ -91,8 +91,8 @@ def cristallo_H(H, tissu, mpp):
 def etiquettes_noyaux(norm, img, mpp, I0=None, d=None, ref_lame=None):
     """-> (étiquettes des noyaux, masque de tissu T > 0,05). Détecteur de noyaux.py (v0.4, banc sur vérité terrain
     NuInsSeg, MoNuSeg, PanNuke), noyaux de 6 à 400 µm². x5 (µm/px > 1) : contour non résolu (comme noyaux.noyaux),
-    disque du rayon du germe. ref_lame : niveau nucléaire de la lame (noyaux.niveau_patch), utilisé à µm/px ≤ 0,5,
-    et à x10 pour les lames pâles (noyaux.seuil_germes, v0.6)."""
+    disque du rayon du germe. ref_lame : niveau nucléaire de la lame (noyaux.niveau_patch), mesuré à x20, utilisé à tous les
+    grossissements (noyaux.seuil_germes, v0.9)."""
     d = norm.decompose(img, I0) if d is None else d
     cle = ("_noyaux", mpp, ref_lame)
     if cle in d:                       # ponytail: cache dans d, objets demande la détection trois fois par patch

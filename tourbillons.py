@@ -24,7 +24,7 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.signal import fftconvolve
 
-from tampon import canal, flou, garder, lisse, safran
+from tampon import canal, flou, garder, lisse, matiere, safran
 
 CANAUX = ("E", "H", "S")                   # S (22/12) : collagène au safran, NaN sur une H&E
 RHOS_UM = (4.0, 16.0, 32.0, 64.0)          # 32 et 64 µm (21/12) : champs à 4 et 8 µm/px ; le champ fin reste RHOS_UM[0]
@@ -85,7 +85,7 @@ def tourbillons(norm, img, mpp, I0=None, d=None):
     d = norm.decompose(img, I0) if d is None else d
     T = np.asarray(d["T"])
     h, w = T.shape
-    tissu = T >= T_TISSU
+    tissu = matiere(d, mpp) >= T_TISSU
     aire_mm2 = h * w * (mpp / 1000) ** 2
     f = {n: np.nan for n in noms()}
     sg = max(0.7, SIGMA_GRAD_UM / mpp)

@@ -36,7 +36,7 @@ import dims_determ as DD
 import noyaux as NX
 from compartiments import carte
 from semis import etiquettes_noyaux, mesures_noyaux
-from tampon import flou, lisse
+from tampon import flou, lisse, matiere
 
 FINS = {1: "lumiere", 2: "cloisonne", 3: "vaisseau", 4: "fond", 5: "myxoide", 6: "lache",
         7: "epithelial", 8: "lymphoide", 9: "fibreux", 10: "amorphe"}
@@ -65,7 +65,8 @@ def carte_fine(norm, img, mpp, I0=None, d=None, ref_lame=None, infos=None):
     K = carte(norm, img, mpp, I0, d, ref_lame)
     s1 = max(0.7, 1.0 / mpp)
     Ts, hs, es = (lisse(x, s1, d) for x in (T, H, E))
-    franc, pale = Ts < T_FRANC, (Ts >= T_FRANC) & (Ts < T_PALE)
+    franc = lisse(np.asarray(matiere(d, mpp), float), s1, d) < T_FRANC
+    pale = ~franc & (Ts < T_PALE)
     lab, tissu = etiquettes_noyaux(norm, img, mpp, I0, d, ref_lame)
     nm, lympho = lab > 0, np.zeros(lab.shape, bool)
     if lab.max():

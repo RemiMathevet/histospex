@@ -15,7 +15,8 @@ import importlib
 import numpy as np
 
 FAMILLES = ("regions", "anneaux", "energie", "tourbillons", "courbure", "pavage", "semis", "compartiments", "objets",
-            "noyaux", "noyaux_contexte", "compartiments_fins", "debris", "marques", "couplage", "polarite", "pigment", "globules")
+            "noyaux", "noyaux_contexte", "compartiments_fins", "debris", "marques", "couplage", "polarite", "pigment", "globules",
+            "cercles", "lamelles")
 
 
 def _fn(fam):

@@ -24,7 +24,7 @@ from scipy import ndimage as ndi
 from scipy.signal import find_peaks
 
 from rapide import aligner
-from tampon import flou, safran
+from tampon import flou, matiere, safran
 from tourbillons import champ, SIGMA_GRAD_UM, T_TISSU
 
 RHOS_UM = (4.0, 16.0, 32.0, 64.0)          # 32 et 64 µm (21/12) : champs à 4 et 8 µm/px
@@ -80,7 +80,7 @@ def _courbure(d, c, mpp):
     T = np.asarray(d["T"])
     E = np.asarray(d[c], np.float64)
     h, w = T.shape
-    tissu = T >= T_TISSU
+    tissu = matiere(d, mpp) >= T_TISSU
     f = {n: np.nan for n in _noms()}
     sg = max(0.7, SIGMA_GRAD_UM / mpp)
     fin = None

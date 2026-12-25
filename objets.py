@@ -35,6 +35,7 @@ from scipy import ndimage as ndi
 from skimage.measure import regionprops
 
 from compartiments import NOMS_K, carte
+from tampon import matiere
 from semis import etiquettes_noyaux, noyaux
 
 A_MIN_UM, RING_PX, ENTOURE_MIN, BORD_VIDE_UM = 3.0, 2, 0.8, 5.0   # 5 µm du vide lissé à 2 µm (T < 0,08) = 4 µm du vrai bord
@@ -52,14 +53,14 @@ def noms():
             + [f"fin_loge_{NOMS_K[k]}_{m}" for k in FIN_K for m in ("densite", "aire_med_um2")])
 
 
-def fins(K, T, nm, mpp, aire_mm2):
+def fins(K, M, nm, mpp, aire_mm2):
     """Niveau fin (v0.2 : la carte grossière identifie le compartiment, on rétablit la résolution
-    dedans) : petites lumières (T lissé à 0,5 µm < T_VIDE) et loges bordées de noyaux (poches de tissu fermées par le
+    dedans) : petites lumières (M = tampon.matiere, lissé à 0,5 µm, < T_VIDE) et loges bordées de noyaux (poches de tissu fermées par le
     masque nucléaire dilaté de 1,5 µm), rangées dans le compartiment grossier qui les entoure ou les contient."""
     from compartiments import T_VIDE
     f = {}
     h, w = K.shape
-    vide = ndi.gaussian_filter(T, max(0.5, 0.5 / mpp), mode="reflect") < T_VIDE
+    vide = ndi.gaussian_filter(M, max(0.5, 0.5 / mpp), mode="reflect") < T_VIDE
     noy_b = ndi.binary_dilation(nm, iterations=max(1, round(1.0 / mpp)))     # noyau élargi : bordure de lumière
     rb = max(1, round(BORDURE_UM / mpp))
     def anneau(m, r):
@@ -177,7 +178,7 @@ def objets(norm, img, mpp, I0=None, d=None, ref_lame=None):
     f["graphe_degre_cv"] = float(deg.std() / deg.mean()) if deg.mean() > 0 else np.nan
     from semis import masque_noyaux
     nm, _ = masque_noyaux(norm, img, mpp, I0, d, ref_lame)
-    f.update(fins(K, np.asarray(d["T"], float), nm, mpp, aire_mm2))
+    f.update(fins(K, np.asarray(matiere(d, mpp), float), nm, mpp, aire_mm2))
     c, _ = noyaux(norm, img, mpp, I0, d, ref_lame)
     if len(c):
         ci = np.clip(np.rint(c).astype(int), 0, [h - 1, w - 1])

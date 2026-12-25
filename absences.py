@@ -1,6 +1,6 @@
 """Pourquoi une DimDet vaut NaN (22/12/2026). Quatre sens étaient confondus, alors qu'ils ne se traitent pas pareil :
   1 échelle      : la mesure n'existe pas à ce µm/px ou sur ce côté de tuile -> colonne à retirer du lot ;
-  2 canal        : safran demandé à une lame H&E -> colonne à retirer pour ces lames ;
+  2 canal        : safran demandé à une lame H&E, ou lamelles (H&E seule) à une lame HES -> colonne à retirer pour ces lames ;
   3 compartiment : le compartiment couvre trop peu de la tuile -> absence informative (déjà dite par comp_<k>_part) ;
   4 objet        : rien à mesurer (pas de loge, trop peu de noyaux) -> absence informative (déjà dite par la densité).
     raisons(X, noms, mpp, cote, safran) -> int8, même forme que X (0 = mesurée)
@@ -11,9 +11,11 @@ import re
 import numpy as np
 
 import anneaux as AN
+import cercles as CE
 import compartiments as CO
 import energie as EN
 import globules as GL
+import lamelles as LA
 import pigment as PG
 import tourbillons as TB
 
@@ -43,6 +45,10 @@ def a_l_echelle(nom, mpp, cote):
         return dans(TB.RHOS_UM[0], 0.7, 8)
     if n.startswith("pavage_"):
         return dans(um[0], 6, 2)
+    if n.startswith("cercle_"):
+        return dans(um[0], 4, 4) if um else sum(dans(r, 4, 4) for r in CE.RAYONS_UM) > 2
+    if n.startswith("lamelles_"):
+        return mpp <= LA.MPP_MAX
     if n.startswith(("blobs_", "anneaux_", "couronne_")):
         return dans(um[0], AN.R_MIN_PX, 1 / AN.R_MAX_FRAC) if um else any(dans(r, AN.R_MIN_PX, 1 / AN.R_MAX_FRAC) for r in AN.RAYONS_UM)
     if n.startswith("pigment_"):
@@ -66,4 +72,6 @@ def raisons(X, noms, mpp, cote, safran=True):
             R[:, i] = 1
         elif SAFRAN.match(n):
             R[~np.broadcast_to(np.asarray(safran, bool), len(X)), i] = 2
+        elif n.startswith("lamelles_"):
+            R[np.broadcast_to(np.asarray(safran, bool), len(X)), i] = 2
     return np.where(np.isfinite(X), 0, R).astype(np.int8)

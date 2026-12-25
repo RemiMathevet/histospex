@@ -2,7 +2,7 @@
 
 # Histospex
 
-**Des dimensions d'histologie déterministes.** À partir d'une tuile H&E ou HES, Histospex calcule 835 mesures nommées :
+**Des dimensions d'histologie déterministes.** À partir d'une tuile H&E ou HES, Histospex calcule 855 mesures nommées :
 couleur, texture, vides, noyaux, fibres, disposition, compartiments, pigment. Pas de réseau de neurones, pas
 d'apprentissage : chaque valeur est une formule qu'on peut lire, vérifier et expliquer à un pathologiste.
 
@@ -25,7 +25,7 @@ python exemple.py
 ```
 
 L'exemple mesure la tuile publique de `exemple/` et écrit `sorties/exemple.csv` (famille, dimension, valeur, raison si
-absente) et `sorties/exemple_noyaux.png`. Compter quelques secondes sur un cœur. Testé avec Python 3.12.
+absente) et `sorties/exemple_noyaux.png`. Compter moins d'une minute sur un cœur. Testé avec Python 3.12.
 
 ## Mesurer sa propre tuile
 
@@ -66,9 +66,15 @@ f = dims_tuile.toutes(N, tuile, mpp, I0, ref_lame)       # dict : nom de la dime
 | `objets` | 52 | formes de ces régions, contacts et emboîtements |
 | `anneaux` | 45 | objets ronds à centre distinct : glandes, tubes, follicules |
 | `pavage` | 96 | loges fermées par une paroi |
+| `cercles` | 18 | parois couchées en rond autour d'un point, fermées ou non |
 | `tourbillons`, `courbure` | 103 | orientation des fibres, tourbillons, flexion, ondulation |
 | `energie`, `polarite`, `couplage` | 156 | détail par échelle et par colorant, points denses contre trous pâles, superposition des colorants |
+| `lamelles` | 2 | lamelles élastiques (H&E, 0,5 µm/px ou plus fin) |
 | `debris`, `pigment`, `globules` | 14 | débris nucléaires, pigment brun, globules rouges libres |
+
+**Liste par défaut.** `dims_v1.filtrer(f)` garde 720 dimensions sur 855. Les autres sont des doublons, changent trop d'un scanner à
+l'autre ou demandent une tuile plus grande. `dims_v1.csv` donne le statut, la raison et l'accord entre scanners de chacune ;
+`ELAGAGE_V1.md` explique les règles. Dans un centre à un seul scanner, `un_scanner=True` ajoute 46 dimensions.
 
 Symétriques par construction : tourner ou retourner la tuile ne doit pas changer les valeurs. Les tests le vérifient
 famille par famille.
@@ -79,8 +85,8 @@ famille par famille.
 
 | Méthode | Apprise ? | NuInsSeg | MoNuSeg | PanNuke (pli 3) |
 |---|---|---|---|---|
-| **Histospex** (v0.8, actuelle) | non | 0,72 | 0,80 | 0,72 |
-| Histospex v0.4 | non | 0,70 | 0,78 | 0,70 |
+| **Histospex 1.0** | non | 0,72 | 0,80 | 0,72 |
+| Détecteur précédent (v0.4) | non | 0,70 | 0,78 | 0,70 |
 | QuPath (réglages par défaut) | non | 0,60 | 0,77 | 0,66 |
 | HistomicsTK (réglages du tutoriel) | non | 0,49 | 0,55 | 0,56 |
 | StarDist | oui | 0,59 | 0,87 | 0,74 |
@@ -89,13 +95,16 @@ famille par famille.
 Pour détecter des noyaux et rien d'autre, prenez Cellpose : il en trouve plus et les dessine mieux. Le détecteur de
 Histospex sert à mesurer les noyaux sans modèle appris. La ligne v0.4 est la comparaison équitable :
 son seul seuil réglé a été choisi sur PanNuke, et les deux autres jeux n'ont servi qu'à vérifier. Les réglages suivants ont été
-choisis en regardant les trois jeux : la ligne v0.8 est donc sans doute un peu optimiste. StarDist a été entraîné sur les images
+choisis en regardant les trois jeux : la ligne 1.0 est donc sans doute un peu optimiste. StarDist a été entraîné sur les images
 de MoNuSeg, ce qui l'avantage sur ce jeu.
 
-**Stabilité entre scanners**, sur PLISM (même tissu, 7 scanners) : l'échelle commune (`echelle.py`) fait passer de 62 à 162
-le nombre de dimensions stables (au moins 0,8 de la variance expliquée par le tissu), et de 115 à 57 celui des
-instables (moins de 0,5). Les autres sont entre les deux ou ne se mesurent pas sur ce jeu : à
-vérifier sur vos propres scanners.
+**Stabilité entre scanners**, sur PLISM (même tissu, 7 scanners) : l'échelle commune (`echelle.py`) fait passer le nombre de
+dimensions stables (au moins 0,8 de la variance expliquée par le tissu) de 100 à 179 à 0,5 µm/px, et de 142 à 236 à 1 µm/px.
+L'orientation, l'énergie et la couleur s'accordent le mieux ; la disposition des noyaux et les parois fermées, le moins. Beaucoup de
+dimensions ne se jugent pas sur ce jeu : à vérifier sur vos propres scanners.
+
+**Face aux transformers de vision**, sur 40 tissus GTEx (donneurs exclus, 1 µm/px) : exactitude équilibrée 0,53, contre 0,57 pour
+DINOv2-S et 0,73 pour H-optimus-0. Un encodeur pour classer, Histospex pour dire ce qu'il y a sur l'image.
 
 ## Limites connues
 
@@ -105,7 +114,8 @@ vérifier sur vos propres scanners.
   dimensions de vaisseaux de `regions` n'y sont pas fiables.
 - **Une classe de forme n'est pas un type cellulaire.** « Lympho » veut dire petit, rond et sombre.
 - **`debris` ne trouve pas les débris un par un.** L'en-tête du fichier documente cet échec.
-- **Une matrice très pâle** (la gelée de Wharton, par exemple) peut être lue comme du vide.
+- **Une matrice très pâle** (la gelée de Wharton, par exemple) se distingue du vide par son bord mou. Sur H&E, une plage pâle
+  sans bord dans la tuile est lue comme du vide.
 
 ## Feuille de route
 
@@ -122,7 +132,6 @@ Plus loin :
 - **Comparer aux ViT d'histopathologie.** Une analyse canonique des corrélations (CCA) entre ces mesures et les vecteurs de ces
   modèles, dans les deux sens : ce que les modèles voient et que nous décrivons mal, donc les mesures qui manquent ; et ce que
   veulent dire leurs propres dimensions, avec des mots.
-- **Élaguer.** Retirer les mesures qui se révèlent inutiles ou redondantes. D'ici là, les 835 restent.
 - **Distiller les mesures dans un ViT.** Un réseau de neurones entraîné à imiter des formules : surtout pour la blague.
 
 Pas de date : chaque étape sort quand elle est mesurée sur des données publiques.

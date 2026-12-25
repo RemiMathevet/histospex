@@ -23,7 +23,7 @@ from scipy import ndimage as ndi
 import dims_determ as DD
 from semis import etiquettes_noyaux, masque_noyaux
 from energie import ENERGIE_BASSE, _energie
-from tampon import flou, garder, lisse
+from tampon import flou, garder, lisse, matiere
 from tourbillons import champ
 
 NOMS_K = {1: "vide", 2: "cellulaire", 3: "fibreux", 4: "amorphe"}
@@ -66,7 +66,7 @@ def carte(norm, img, mpp, I0=None, d=None, ref_lame=None):
 def _carte(norm, img, mpp, I0, d, ref_lame):
     T, E = np.asarray(d["T"], float), np.asarray(d["E"], float)
     nm, _ = masque_noyaux(norm, img, mpp, I0, d, ref_lame)
-    tissu = lisse(T, max(0.7, 2 / mpp), d) >= T_VIDE
+    tissu = lisse(np.asarray(matiere(d, mpp), float), max(0.7, 2 / mpp), d) >= T_VIDE
     fn = flou(nm, SIGMA_NOY_UM / mpp)
     # éosine seule : lire E + S sur l'HES étend « fibreux » sans rien apporter aux sondes essayées ;
     # le safran est lu par tourbillons, courbure, couplage, polarite, anneaux

@@ -1,0 +1,856 @@
+dim,famille,statut,raison,double_de,accord_scanners,accord_meme_scan
+E_ec,regions,defaut,,,0.96,0.99
+E_glcm_contraste_4um,regions,defaut,,,0.96,0.99
+E_glcm_homog_4um,regions,defaut,,,0.97,0.99
+E_p10,regions,defaut,,,0.96,0.99
+E_p50,regions,defaut,,,0.99,0.99
+E_p90,regions,defaut,,,0.98,0.99
+H_glcm_contraste_4um,regions,defaut,,,0.98,0.99
+H_glcm_homog_4um,regions,defaut,,,0.96,0.99
+H_p50,regions,defaut,,,0.90,0.99
+H_p90,regions,defaut,,,0.98,0.99
+HsurE,regions,defaut,,,0.95,0.99
+K_p90,regions,defaut,,,0.91,0.99
+Kdir_b,regions,un_scanner,"change avec le scanner (accord 0,52) mais reproductible sur un même scan (0,99) : en option pour un centre à un seul scanner",,0.52,0.99
+Kdir_g,regions,defaut,,,0.96,0.99
+Kdir_r,regions,defaut,,,0.93,0.99
+S_p10,regions,defaut,accord entre scanners non mesuré,,,0.99
+S_p50,regions,defaut,,,0.96,0.99
+S_p90,regions,defaut,,,0.87,0.99
+SsurHE,regions,defaut,,,0.97,0.99
+T_p10,regions,defaut,,,0.95,0.99
+T_p50,regions,defaut,,,0.98,0.99
+T_p90,regions,defaut,,,0.96,0.99
+amorphe__E_ec,compartiments,retiree,"doublon de E_ec : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",E_ec,0.97,0.99
+amorphe__E_glcm_contraste_4um,compartiments,retiree,"doublon de E_glcm_contraste_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",E_glcm_contraste_4um,0.97,0.99
+amorphe__E_glcm_homog_4um,compartiments,defaut,,,0.96,0.99
+amorphe__E_p10,compartiments,defaut,,,0.91,0.99
+amorphe__E_p50,compartiments,defaut,,,0.99,0.99
+amorphe__E_p90,compartiments,defaut,,,0.99,0.99
+amorphe__H_glcm_contraste_4um,compartiments,defaut,,,0.95,0.99
+amorphe__H_glcm_homog_4um,compartiments,defaut,,,0.90,0.99
+amorphe__H_p50,compartiments,defaut,,,0.83,0.99
+amorphe__H_p90,compartiments,defaut,,,0.95,0.99
+amorphe__HsurE,compartiments,defaut,,,0.95,0.99
+amorphe__K_p90,compartiments,defaut,,,0.88,0.99
+amorphe__Kdir_b,compartiments,un_scanner,"change avec le scanner (accord 0,51) mais reproductible sur un même scan (0,99) : en option pour un centre à un seul scanner",,0.51,0.99
+amorphe__Kdir_g,compartiments,defaut,,,0.95,0.99
+amorphe__Kdir_r,compartiments,retiree,"doublon de Kdir_r : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",Kdir_r,0.92,0.99
+amorphe__S_p10,compartiments,defaut,,,0.55,0.91
+amorphe__S_p50,compartiments,defaut,,,0.95,0.99
+amorphe__S_p90,compartiments,defaut,,,0.89,0.99
+amorphe__SsurHE,compartiments,defaut,,,0.97,0.99
+amorphe__T_p10,compartiments,defaut,,,0.94,0.99
+amorphe__T_p50,compartiments,defaut,,,0.97,0.99
+amorphe__T_p90,compartiments,defaut,,,0.95,0.99
+amorphe__clark_evans,compartiments,defaut,,,0.81,0.94
+amorphe__dens_allonges,compartiments,defaut,,,0.88,0.98
+amorphe__dens_cellules_brunes,compartiments,defaut,accord entre scanners non mesuré,,,0.99
+amorphe__dens_fragments,compartiments,defaut,,,0.77,0.94
+amorphe__dens_noyaux,compartiments,defaut,,,0.92,0.99
+amorphe__dens_noyaux_geants,compartiments,defaut,accord entre scanners non mesuré,,,
+amorphe__dens_petits_ronds_sombres,compartiments,defaut,,,0.78,0.94
+amorphe__dens_vx,compartiments,defaut,,,0.48,0.99
+amorphe__entropie_HES,compartiments,defaut,,,0.97,0.99
+amorphe__hotspot_max,compartiments,retiree,"change avec le scanner (accord 0,48) et peu reproductible sur un même scan (0,77)",,0.48,0.77
+amorphe__n_taches_H_intenses,compartiments,defaut,,,0.76,0.97
+amorphe__n_taches_brunes,compartiments,defaut,accord entre scanners non mesuré,,,0.99
+amorphe__n_vx,compartiments,defaut,accord entre scanners non mesuré,,,0.98
+amorphe__noyau_aire_ec,compartiments,defaut,,,0.86,0.98
+amorphe__noyau_aire_p50,compartiments,defaut,,,0.89,0.98
+amorphe__noyau_aire_p95,compartiments,defaut,,,0.85,0.98
+amorphe__nx_H_moy,compartiments,defaut,,,0.88,0.99
+amorphe__nx_aire_cv,compartiments,defaut,,,0.76,0.97
+amorphe__nx_excentricite_med,compartiments,defaut,,,0.85,0.95
+amorphe__nx_solidite_med,compartiments,defaut,,,0.76,0.97
+amorphe__part_blanc,compartiments,retiree,"doublon de amorphe__part_pale : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",amorphe__part_pale,0.85,0.99
+amorphe__part_brun,compartiments,defaut,accord entre scanners non mesuré,,,0.98
+amorphe__part_brun_peri,compartiments,defaut,accord entre scanners non mesuré,,,0.99
+amorphe__part_chevauchement,compartiments,un_scanner,"change avec le scanner (accord 0,35) mais reproductible sur un même scan (0,91) : en option pour un centre à un seul scanner",,0.35,0.91
+amorphe__part_fragments,compartiments,retiree,"doublon de amorphe__dens_fragments : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",amorphe__dens_fragments,0.75,0.95
+amorphe__part_pale,compartiments,defaut,,,0.91,0.99
+amorphe__part_saturee,compartiments,un_scanner,"change avec le scanner (accord 0,50) mais reproductible sur un même scan (0,97) : en option pour un centre à un seul scanner",,0.50,0.97
+amorphe__ratio_vasc_stroma,compartiments,retiree,"doublon de ratio_vasc_stroma : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",ratio_vasc_stroma,0.56,0.99
+amorphe__rouge_extravasc,compartiments,defaut,,,0.78,0.98
+amorphe__tache_brune_aire_p50,compartiments,defaut,accord entre scanners non mesuré,,,0.99
+amorphe__vx_aire_ec,compartiments,defaut,accord entre scanners non mesuré,,,0.99
+amorphe__vx_aire_max,compartiments,defaut,accord entre scanners non mesuré,,,0.98
+anneaux_clair_10um,anneaux,defaut,,,0.80,0.97
+anneaux_clair_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+anneaux_clair_20um,anneaux,defaut,,,0.83,0.93
+anneaux_clair_40um,anneaux,defaut,,,0.92,1.00
+anneaux_clair_5um,anneaux,defaut,,,0.86,0.99
+anneaux_clair_80um,anneaux,defaut,,,0.86,
+anneaux_contraste_med,anneaux,defaut,,,0.71,0.98
+anneaux_couverture_med,anneaux,defaut,,,0.67,0.90
+anneaux_rose_10um,anneaux,un_scanner,"change avec le scanner (accord 0,58) mais reproductible sur un même scan (0,97) : en option pour un centre à un seul scanner",,0.58,0.97
+anneaux_rose_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+anneaux_rose_20um,anneaux,defaut,,,0.42,0.97
+anneaux_rose_40um,anneaux,defaut,accord entre scanners non mesuré,,,0.83
+anneaux_rose_5um,anneaux,defaut,,,0.71,0.98
+anneaux_rose_80um,anneaux,defaut,accord entre scanners non mesuré,,,
+blobs_clairs_10um,anneaux,defaut,,,0.83,0.95
+blobs_clairs_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+blobs_clairs_20um,anneaux,defaut,,,0.83,0.82
+blobs_clairs_40um,anneaux,defaut,,,0.91,0.85
+blobs_clairs_5um,anneaux,defaut,,,0.86,0.99
+blobs_clairs_80um,anneaux,defaut,,,0.89,0.99
+blobs_roses_10um,anneaux,defaut,,,0.87,0.96
+blobs_roses_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+blobs_roses_20um,anneaux,defaut,,,0.79,0.83
+blobs_roses_40um,anneaux,defaut,,,0.84,0.90
+blobs_roses_5um,anneaux,defaut,,,0.81,0.99
+blobs_roses_80um,anneaux,defaut,,,0.83,0.83
+blobs_sombres_10um,anneaux,defaut,,,0.83,0.97
+blobs_sombres_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+blobs_sombres_20um,anneaux,defaut,,,0.75,0.83
+blobs_sombres_40um,anneaux,defaut,,,0.82,0.79
+blobs_sombres_5um,anneaux,defaut,,,0.90,0.99
+blobs_sombres_80um,anneaux,defaut,,,0.72,0.82
+cellulaire__E_ec,compartiments,defaut,,,0.89,0.99
+cellulaire__E_glcm_contraste_4um,compartiments,defaut,,,0.90,0.99
+cellulaire__E_glcm_homog_4um,compartiments,defaut,,,0.92,0.99
+cellulaire__E_p10,compartiments,defaut,,,0.97,0.99
+cellulaire__E_p50,compartiments,defaut,,,0.98,0.99
+cellulaire__E_p90,compartiments,defaut,,,0.96,0.99
+cellulaire__H_glcm_contraste_4um,compartiments,defaut,,,0.94,0.99
+cellulaire__H_glcm_homog_4um,compartiments,defaut,,,0.90,0.99
+cellulaire__H_p50,compartiments,defaut,,,0.93,0.99
+cellulaire__H_p90,compartiments,defaut,,,0.94,0.99
+cellulaire__HsurE,compartiments,defaut,,,0.94,0.99
+cellulaire__K_p90,compartiments,defaut,,,0.94,0.99
+cellulaire__Kdir_b,compartiments,defaut,,,0.85,0.99
+cellulaire__Kdir_g,compartiments,defaut,,,0.96,0.99
+cellulaire__Kdir_r,compartiments,defaut,,,0.95,0.99
+cellulaire__S_p10,compartiments,defaut,accord entre scanners non mesuré,,,
+cellulaire__S_p50,compartiments,defaut,,,0.92,0.99
+cellulaire__S_p90,compartiments,defaut,,,0.91,0.99
+cellulaire__SsurHE,compartiments,defaut,,,0.93,0.99
+cellulaire__T_p10,compartiments,defaut,,,0.96,0.99
+cellulaire__T_p50,compartiments,defaut,,,0.97,0.99
+cellulaire__T_p90,compartiments,defaut,,,0.96,0.99
+cellulaire__clark_evans,compartiments,defaut,,,0.92,0.97
+cellulaire__dens_allonges,compartiments,defaut,,,0.92,0.97
+cellulaire__dens_cellules_brunes,compartiments,defaut,accord entre scanners non mesuré,,,0.95
+cellulaire__dens_fragments,compartiments,retiree,"change avec le scanner (accord 0,66) et peu reproductible sur un même scan (0,87)",,0.66,0.87
+cellulaire__dens_noyaux,compartiments,defaut,,,0.75,0.95
+cellulaire__dens_noyaux_geants,compartiments,un_scanner,"change avec le scanner (accord 0,48) mais reproductible sur un même scan (0,99) : en option pour un centre à un seul scanner",,0.48,0.99
+cellulaire__dens_petits_ronds_sombres,compartiments,defaut,,,0.85,0.94
+cellulaire__dens_vx,compartiments,defaut,accord entre scanners non mesuré,,,0.96
+cellulaire__entropie_HES,compartiments,defaut,,,0.96,0.99
+cellulaire__hotspot_max,compartiments,retiree,"doublon de hotspot_max : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",hotspot_max,0.77,0.82
+cellulaire__n_taches_H_intenses,compartiments,defaut,accord entre scanners non mesuré,,,0.96
+cellulaire__n_taches_brunes,compartiments,defaut,accord entre scanners non mesuré,,,0.99
+cellulaire__n_vx,compartiments,defaut,accord entre scanners non mesuré,,,0.97
+cellulaire__noyau_aire_ec,compartiments,defaut,,,0.94,0.99
+cellulaire__noyau_aire_p50,compartiments,defaut,,,0.92,0.98
+cellulaire__noyau_aire_p95,compartiments,defaut,,,0.93,0.98
+cellulaire__nx_H_moy,compartiments,retiree,"doublon de cellulaire__H_p90 : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",cellulaire__H_p90,0.94,0.99
+cellulaire__nx_aire_cv,compartiments,defaut,,,0.88,0.97
+cellulaire__nx_excentricite_med,compartiments,defaut,,,0.95,0.98
+cellulaire__nx_solidite_med,compartiments,defaut,,,0.93,0.98
+cellulaire__part_blanc,compartiments,defaut,,,0.89,0.99
+cellulaire__part_brun,compartiments,defaut,accord entre scanners non mesuré,,,0.88
+cellulaire__part_brun_peri,compartiments,retiree,"doublon de cellulaire__part_brun : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",cellulaire__part_brun,,0.86
+cellulaire__part_chevauchement,compartiments,defaut,,,0.83,0.97
+cellulaire__part_fragments,compartiments,retiree,"change avec le scanner (accord 0,67) et peu reproductible sur un même scan (0,87)",,0.67,0.87
+cellulaire__part_pale,compartiments,defaut,,,0.91,0.99
+cellulaire__part_saturee,compartiments,defaut,accord entre scanners non mesuré,,,0.98
+cellulaire__ratio_vasc_stroma,compartiments,defaut,accord entre scanners non mesuré,,,0.97
+cellulaire__rouge_extravasc,compartiments,defaut,,,0.75,0.97
+cellulaire__tache_brune_aire_p50,compartiments,retiree,"doublon de cellulaire__n_taches_brunes : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",cellulaire__n_taches_brunes,,1.00
+cellulaire__vx_aire_ec,compartiments,defaut,accord entre scanners non mesuré,,,0.96
+cellulaire__vx_aire_max,compartiments,defaut,accord entre scanners non mesuré,,,0.95
+clark_evans,regions,defaut,,,0.93,0.97
+coherence_E_16um_p50,tourbillons,defaut,,,0.97,0.99
+coherence_E_16um_p90,tourbillons,defaut,,,0.98,0.99
+coherence_E_32um_p50,tourbillons,defaut,,,0.97,0.99
+coherence_E_32um_p90,tourbillons,defaut,,,0.98,0.99
+coherence_E_4um_p50,tourbillons,defaut,,,0.97,0.99
+coherence_E_4um_p90,tourbillons,defaut,,,0.97,0.99
+coherence_E_64um_p50,tourbillons,defaut,,,0.90,
+coherence_E_64um_p90,tourbillons,defaut,,,0.91,
+coherence_H_16um_p50,tourbillons,defaut,,,0.99,0.99
+coherence_H_16um_p90,tourbillons,defaut,,,0.99,0.99
+coherence_H_32um_p50,tourbillons,defaut,,,0.98,0.99
+coherence_H_32um_p90,tourbillons,defaut,,,0.99,0.99
+coherence_H_4um_p50,tourbillons,defaut,,,0.98,0.99
+coherence_H_4um_p90,tourbillons,defaut,,,0.98,0.99
+coherence_H_64um_p50,tourbillons,defaut,,,0.93,
+coherence_H_64um_p90,tourbillons,defaut,,,0.93,
+coherence_S_16um_p50,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_16um_p90,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_32um_p50,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_32um_p90,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_4um_p50,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_4um_p90,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_64um_p50,tourbillons,defaut,accord entre scanners non mesuré,,,
+coherence_S_64um_p90,tourbillons,defaut,accord entre scanners non mesuré,,,
+comp_amorphe_part,compartiments,defaut,,,0.94,0.99
+comp_cellulaire_part,compartiments,defaut,,,0.97,0.99
+comp_fibreux_part,compartiments,defaut,,,0.94,0.99
+comp_vide_part,compartiments,defaut,,,0.93,0.99
+concentricite_couches,anneaux,un_scanner,"change avec le scanner (accord 0,68) mais reproductible sur un même scan (0,93) : en option pour un centre à un seul scanner",,0.68,0.93
+concentrique_part,tourbillons,retiree,"change avec le scanner (accord 0,63) et peu reproductible sur un même scan (0,81)",,0.63,0.81
+contact_cellulaire_amorphe_mm,compartiments,defaut,,,0.94,0.99
+contact_cellulaire_fibreux_mm,compartiments,defaut,,,0.92,0.99
+contact_fibreux_amorphe_mm,compartiments,defaut,,,0.92,0.99
+contact_vide_amorphe_mm,compartiments,defaut,,,0.88,0.99
+contact_vide_cellulaire_mm,compartiments,defaut,,,0.70,0.90
+contact_vide_fibreux_mm,compartiments,defaut,,,0.90,0.98
+couplage_ES_16um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_ES_1um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_ES_32um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_ES_4um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_ES_64um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_HE_16um,couplage,defaut,,,0.85,0.99
+couplage_HE_1um,couplage,defaut,,,0.79,0.99
+couplage_HE_32um,couplage,defaut,,,0.85,0.99
+couplage_HE_4um,couplage,defaut,,,0.84,0.99
+couplage_HE_4um_r12,couplage,defaut,,,0.87,0.99
+couplage_HE_4um_r24,couplage,defaut,,,0.86,0.96
+couplage_HE_4um_r3,couplage,retiree,"doublon de couplage_HE_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",couplage_HE_4um,0.84,0.99
+couplage_HE_4um_r6,couplage,retiree,"doublon de couplage_HE_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",couplage_HE_4um,0.84,0.99
+couplage_HE_64um,couplage,defaut,,,0.76,
+couplage_HE_decalage_um,couplage,defaut,accord entre scanners non mesuré,,,0.83
+couplage_HS_16um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_HS_1um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_HS_32um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_HS_4um,couplage,defaut,accord entre scanners non mesuré,,,
+couplage_HS_64um,couplage,defaut,accord entre scanners non mesuré,,,
+courbure_bend_16um_p50,courbure,defaut,,,0.89,0.93
+courbure_bend_16um_p90,courbure,defaut,,,0.88,0.94
+courbure_bend_32um_p50,courbure,defaut,,,0.86,0.90
+courbure_bend_32um_p90,courbure,defaut,,,0.87,0.90
+courbure_bend_4um_p50,courbure,defaut,,,0.97,0.99
+courbure_bend_4um_p90,courbure,defaut,,,0.96,0.99
+courbure_bend_64um_p50,courbure,defaut,,,0.82,
+courbure_bend_64um_p90,courbure,defaut,,,0.81,
+courbure_splay_16um_p50,courbure,defaut,,,0.85,0.91
+courbure_splay_16um_p90,courbure,defaut,,,0.82,0.93
+courbure_splay_32um_p50,courbure,defaut,,,0.82,0.91
+courbure_splay_32um_p90,courbure,defaut,,,0.83,0.92
+courbure_splay_4um_p50,courbure,defaut,,,0.92,0.99
+courbure_splay_4um_p90,courbure,defaut,,,0.94,0.99
+courbure_splay_64um_p50,courbure,defaut,,,0.73,
+courbure_splay_64um_p90,courbure,defaut,,,0.73,
+couronne_nucleaire_10um,anneaux,defaut,accord entre scanners non mesuré,,,0.90
+couronne_nucleaire_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_nucleaire_20um,anneaux,defaut,accord entre scanners non mesuré,,,0.99
+couronne_nucleaire_40um,anneaux,defaut,accord entre scanners non mesuré,,,1.00
+couronne_nucleaire_5um,anneaux,defaut,,,0.73,0.97
+couronne_nucleaire_80um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_safran_10um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_safran_160um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_safran_20um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_safran_40um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_safran_5um,anneaux,defaut,accord entre scanners non mesuré,,,
+couronne_safran_80um,anneaux,defaut,accord entre scanners non mesuré,,,
+ctx_axe_fibres_aligne_part,noyaux_contexte,defaut,,,0.88,0.96
+ctx_axe_fibres_cos2,noyaux_contexte,defaut,,,0.91,0.96
+ctx_axes_voisins_cos2,noyaux_contexte,defaut,,,0.93,0.99
+ctx_lumiere_dist_p50_um,noyaux_contexte,un_scanner,"change avec le scanner (accord 0,67) mais reproductible sur un même scan (0,94) : en option pour un centre à un seul scanner",,0.67,0.94
+ctx_palissade,noyaux_contexte,defaut,,,0.78,0.96
+ctx_polarite_lumiere_cos2,noyaux_contexte,retiree,"change avec le scanner (accord 0,43) et peu reproductible sur un même scan (0,88)",,0.43,0.88
+ctx_strates_p50,noyaux_contexte,defaut,accord entre scanners non mesuré,,,0.91
+ctx_strates_p90,noyaux_contexte,defaut,,,0.70,0.93
+ctxk_amorphe_aire_cv,noyaux_contexte,defaut,,,0.78,0.95
+ctxk_amorphe_ar_p50,noyaux_contexte,defaut,,,0.85,0.96
+ctxk_amorphe_chromatine_cv_p50,noyaux_contexte,defaut,,,0.72,0.97
+ctxk_amorphe_dens_mm2,noyaux_contexte,defaut,,,0.95,0.99
+ctxk_amorphe_diam_p50,noyaux_contexte,defaut,,,0.91,0.98
+ctxk_amorphe_fusiforme_part,noyaux_contexte,defaut,,,0.78,0.96
+ctxk_amorphe_hyper_p50,noyaux_contexte,retiree,"doublon de noy_hyperchrom_p50 : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",noy_hyperchrom_p50,0.81,0.99
+ctxk_amorphe_lympho_part,noyaux_contexte,defaut,,,0.73,0.98
+ctxk_amorphe_nucleole_part,noyaux_contexte,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.27,0.79
+ctxk_cellulaire_aire_cv,noyaux_contexte,defaut,,,0.93,0.99
+ctxk_cellulaire_ar_p50,noyaux_contexte,defaut,,,0.96,0.99
+ctxk_cellulaire_chromatine_cv_p50,noyaux_contexte,defaut,,,0.85,0.98
+ctxk_cellulaire_dens_mm2,noyaux_contexte,defaut,,,0.93,0.98
+ctxk_cellulaire_diam_p50,noyaux_contexte,defaut,,,0.94,0.99
+ctxk_cellulaire_fusiforme_part,noyaux_contexte,defaut,,,0.94,0.98
+ctxk_cellulaire_hyper_p50,noyaux_contexte,defaut,,,0.87,0.99
+ctxk_cellulaire_lympho_part,noyaux_contexte,defaut,,,0.87,0.98
+ctxk_cellulaire_nucleole_part,noyaux_contexte,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.36,0.83
+ctxk_fibreux_aire_cv,noyaux_contexte,un_scanner,"change avec le scanner (accord 0,65) mais reproductible sur un même scan (0,95) : en option pour un centre à un seul scanner",,0.65,0.95
+ctxk_fibreux_ar_p50,noyaux_contexte,defaut,,,0.82,0.96
+ctxk_fibreux_chromatine_cv_p50,noyaux_contexte,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.61,0.88
+ctxk_fibreux_dens_mm2,noyaux_contexte,defaut,,,0.94,0.99
+ctxk_fibreux_diam_p50,noyaux_contexte,defaut,,,0.88,0.98
+ctxk_fibreux_fusiforme_part,noyaux_contexte,defaut,,,0.81,0.97
+ctxk_fibreux_hyper_p50,noyaux_contexte,defaut,,,0.81,0.99
+ctxk_fibreux_lympho_part,noyaux_contexte,un_scanner,"change avec le scanner (accord 0,57) mais reproductible sur un même scan (0,92) : en option pour un centre à un seul scanner",,0.57,0.92
+ctxk_fibreux_nucleole_part,noyaux_contexte,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.25,0.84
+debris_amas,debris,defaut,accord entre scanners non mesuré,,,
+debris_hematies_part,debris,defaut,,,0.84,0.99
+debris_pres_hematies,debris,defaut,accord entre scanners non mesuré,,,
+debris_taches_dens,debris,defaut,accord entre scanners non mesuré,,,
+debris_tophat_p999,debris,defaut,accord entre scanners non mesuré,,,
+defauts_moins_demi,tourbillons,defaut,,,0.94,0.99
+defauts_plus_demi,tourbillons,retiree,"doublon de defauts_moins_demi : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",defauts_moins_demi,0.92,0.99
+dens_allonges,regions,defaut,,,0.97,0.99
+dens_cellules_brunes,regions,defaut,accord entre scanners non mesuré,,,0.98
+dens_fragments,regions,defaut,,,0.87,0.96
+dens_noyaux,regions,defaut,,,0.97,0.99
+dens_noyaux_geants,regions,defaut,accord entre scanners non mesuré,,,0.99
+dens_petits_ronds_sombres,regions,defaut,,,0.95,0.99
+dens_vx,regions,defaut,,,0.47,0.99
+energie_E_16um_p10,energie,defaut,,,0.97,0.99
+energie_E_16um_p50,energie,defaut,,,0.97,0.99
+energie_E_16um_p90,energie,defaut,,,0.97,0.99
+energie_E_1um_p10,energie,defaut,,,0.96,0.99
+energie_E_1um_p50,energie,defaut,,,0.96,0.99
+energie_E_1um_p90,energie,retiree,"doublon de E_glcm_contraste_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",E_glcm_contraste_4um,0.95,0.99
+energie_E_32um_p10,energie,defaut,,,0.96,0.99
+energie_E_32um_p50,energie,defaut,,,0.97,0.99
+energie_E_32um_p90,energie,defaut,,,0.96,0.99
+energie_E_4um_p10,energie,defaut,,,0.97,0.99
+energie_E_4um_p50,energie,defaut,,,0.98,0.99
+energie_E_4um_p90,energie,defaut,,,0.98,0.99
+energie_E_64um_p10,energie,defaut,,,0.89,
+energie_E_64um_p50,energie,defaut,,,0.91,
+energie_E_64um_p90,energie,defaut,,,0.91,
+energie_H_16um_p10,energie,defaut,,,0.97,0.99
+energie_H_16um_p50,energie,defaut,,,0.97,0.99
+energie_H_16um_p90,energie,defaut,,,0.97,0.99
+energie_H_1um_p10,energie,defaut,,,0.95,0.99
+energie_H_1um_p50,energie,defaut,,,0.98,0.99
+energie_H_1um_p90,energie,retiree,"doublon de H_glcm_contraste_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",H_glcm_contraste_4um,0.99,0.99
+energie_H_32um_p10,energie,defaut,,,0.96,0.99
+energie_H_32um_p50,energie,defaut,,,0.97,0.99
+energie_H_32um_p90,energie,defaut,,,0.97,0.99
+energie_H_4um_p10,energie,defaut,,,0.98,0.99
+energie_H_4um_p50,energie,defaut,,,0.99,0.99
+energie_H_4um_p90,energie,defaut,,,0.99,0.99
+energie_H_64um_p10,energie,defaut,,,0.90,
+energie_H_64um_p50,energie,defaut,,,0.91,
+energie_H_64um_p90,energie,defaut,,,0.91,
+energie_S_16um_p10,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_16um_p50,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_16um_p90,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_1um_p10,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_1um_p50,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_1um_p90,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_32um_p10,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_32um_p50,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_32um_p90,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_4um_p10,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_4um_p50,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_4um_p90,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_64um_p10,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_64um_p50,energie,defaut,accord entre scanners non mesuré,,,
+energie_S_64um_p90,energie,defaut,accord entre scanners non mesuré,,,
+energie_T_16um_p10,energie,defaut,,,0.95,0.99
+energie_T_16um_p50,energie,defaut,,,0.95,0.99
+energie_T_16um_p90,energie,defaut,,,0.93,0.99
+energie_T_1um_p10,energie,defaut,,,0.96,0.99
+energie_T_1um_p50,energie,defaut,,,0.96,0.99
+energie_T_1um_p90,energie,defaut,,,0.95,0.99
+energie_T_32um_p10,energie,defaut,,,0.94,0.99
+energie_T_32um_p50,energie,defaut,,,0.94,0.99
+energie_T_32um_p90,energie,defaut,,,0.93,0.99
+energie_T_4um_p10,energie,defaut,,,0.96,0.99
+energie_T_4um_p50,energie,defaut,,,0.94,0.99
+energie_T_4um_p90,energie,defaut,,,0.91,0.99
+energie_T_64um_p10,energie,defaut,,,0.92,
+energie_T_64um_p50,energie,defaut,,,0.94,
+energie_T_64um_p90,energie,defaut,,,0.94,
+entoure_amorphe_cellulaire_part,objets,defaut,,,0.76,0.94
+entoure_amorphe_fibreux_part,objets,defaut,,,0.87,0.99
+entoure_amorphe_vide_part,objets,defaut,,,0.71,0.97
+entoure_cellulaire_amorphe_part,objets,defaut,,,0.86,0.94
+entoure_cellulaire_fibreux_part,objets,defaut,,,0.73,0.98
+entoure_cellulaire_vide_part,objets,retiree,"doublon de glandes_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",glandes_densite,,0.89
+entoure_fibreux_amorphe_part,objets,defaut,,,0.85,0.98
+entoure_fibreux_cellulaire_part,objets,un_scanner,"change avec le scanner (accord 0,61) mais reproductible sur un même scan (0,96) : en option pour un centre à un seul scanner",,0.61,0.96
+entoure_fibreux_vide_part,objets,defaut,,,0.73,0.95
+entoure_vide_amorphe_part,objets,defaut,,,0.71,0.99
+entoure_vide_cellulaire_part,objets,defaut,accord entre scanners non mesuré,,,
+entoure_vide_fibreux_part,objets,defaut,,,0.56,
+entropie_E_16um_p10,energie,defaut,,,0.97,0.99
+entropie_E_16um_p50,energie,defaut,,,0.97,0.99
+entropie_E_16um_p90,energie,defaut,,,0.97,0.99
+entropie_E_32um_p10,energie,defaut,,,0.97,0.99
+entropie_E_32um_p50,energie,defaut,,,0.97,0.99
+entropie_E_32um_p90,energie,defaut,,,0.97,0.99
+entropie_E_4um_p10,energie,defaut,,,0.97,0.99
+entropie_E_4um_p50,energie,retiree,"doublon de E_glcm_homog_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",E_glcm_homog_4um,0.97,0.99
+entropie_E_4um_p90,energie,retiree,"doublon de E_glcm_contraste_4um : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",E_glcm_contraste_4um,0.96,0.99
+entropie_E_64um_p10,energie,defaut,,,0.78,
+entropie_E_64um_p50,energie,defaut,,,0.78,
+entropie_E_64um_p90,energie,defaut,,,0.83,
+entropie_HES,regions,defaut,,,0.97,0.99
+entropie_H_16um_p10,energie,defaut,,,0.93,0.99
+entropie_H_16um_p50,energie,defaut,,,0.97,0.99
+entropie_H_16um_p90,energie,defaut,,,0.97,0.99
+entropie_H_32um_p10,energie,defaut,,,0.94,0.99
+entropie_H_32um_p50,energie,defaut,,,0.97,0.99
+entropie_H_32um_p90,energie,defaut,,,0.97,0.99
+entropie_H_4um_p10,energie,defaut,,,0.88,0.99
+entropie_H_4um_p50,energie,defaut,,,0.96,0.99
+entropie_H_4um_p90,energie,defaut,,,0.98,0.99
+entropie_H_64um_p10,energie,defaut,,,0.81,
+entropie_H_64um_p50,energie,defaut,,,0.77,
+entropie_H_64um_p90,energie,defaut,,,0.81,
+entropie_S_16um_p10,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_16um_p50,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_16um_p90,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_32um_p10,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_32um_p50,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_32um_p90,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_4um_p10,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_4um_p50,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_4um_p90,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_64um_p10,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_64um_p50,energie,defaut,accord entre scanners non mesuré,,,
+entropie_S_64um_p90,energie,defaut,accord entre scanners non mesuré,,,
+entropie_T_16um_p10,energie,defaut,,,0.96,0.99
+entropie_T_16um_p50,energie,defaut,,,0.96,0.99
+entropie_T_16um_p90,energie,defaut,,,0.95,0.99
+entropie_T_32um_p10,energie,defaut,,,0.96,0.99
+entropie_T_32um_p50,energie,defaut,,,0.96,0.99
+entropie_T_32um_p90,energie,defaut,,,0.95,0.99
+entropie_T_4um_p10,energie,defaut,,,0.93,0.99
+entropie_T_4um_p50,energie,defaut,,,0.96,0.99
+entropie_T_4um_p90,energie,defaut,,,0.95,0.99
+entropie_T_64um_p10,energie,defaut,,,0.90,
+entropie_T_64um_p50,energie,defaut,,,0.84,
+entropie_T_64um_p90,energie,defaut,,,0.87,
+fibres_part,courbure,defaut,,,0.96,0.99
+fibreux__E_ec,compartiments,defaut,,,0.95,0.99
+fibreux__E_glcm_contraste_4um,compartiments,defaut,,,0.95,0.99
+fibreux__E_glcm_homog_4um,compartiments,defaut,,,0.91,0.99
+fibreux__E_p10,compartiments,defaut,,,0.88,0.99
+fibreux__E_p50,compartiments,defaut,,,0.97,0.99
+fibreux__E_p90,compartiments,defaut,,,0.98,0.99
+fibreux__H_glcm_contraste_4um,compartiments,defaut,,,0.92,0.99
+fibreux__H_glcm_homog_4um,compartiments,defaut,,,0.83,0.99
+fibreux__H_p50,compartiments,defaut,,,0.79,0.99
+fibreux__H_p90,compartiments,defaut,,,0.89,0.99
+fibreux__HsurE,compartiments,defaut,,,0.97,0.99
+fibreux__K_p90,compartiments,defaut,,,0.85,0.99
+fibreux__Kdir_b,compartiments,un_scanner,"change avec le scanner (accord 0,55) mais reproductible sur un même scan (0,99) : en option pour un centre à un seul scanner",,0.55,0.99
+fibreux__Kdir_g,compartiments,defaut,,,0.91,0.99
+fibreux__Kdir_r,compartiments,defaut,,,0.87,0.99
+fibreux__S_p10,compartiments,defaut,accord entre scanners non mesuré,,,
+fibreux__S_p50,compartiments,defaut,,,0.91,0.99
+fibreux__S_p90,compartiments,defaut,,,0.78,0.99
+fibreux__SsurHE,compartiments,defaut,,,0.93,0.99
+fibreux__T_p10,compartiments,defaut,,,0.91,0.99
+fibreux__T_p50,compartiments,defaut,,,0.94,0.99
+fibreux__T_p90,compartiments,defaut,,,0.89,0.99
+fibreux__clark_evans,compartiments,defaut,,,0.80,0.89
+fibreux__dens_allonges,compartiments,defaut,,,0.89,0.98
+fibreux__dens_cellules_brunes,compartiments,defaut,accord entre scanners non mesuré,,,0.92
+fibreux__dens_fragments,compartiments,retiree,"change avec le scanner (accord 0,56) et peu reproductible sur un même scan (0,84)",,0.56,0.84
+fibreux__dens_noyaux,compartiments,defaut,,,0.92,0.98
+fibreux__dens_noyaux_geants,compartiments,defaut,accord entre scanners non mesuré,,,1.00
+fibreux__dens_petits_ronds_sombres,compartiments,retiree,"change avec le scanner (accord 0,54) et peu reproductible sur un même scan (0,78)",,0.54,0.78
+fibreux__dens_vx,compartiments,defaut,,,0.29,0.97
+fibreux__entropie_HES,compartiments,defaut,,,0.92,0.99
+fibreux__hotspot_max,compartiments,retiree,"change avec le scanner (accord 0,47) et peu reproductible sur un même scan (0,63)",,0.47,0.63
+fibreux__n_taches_H_intenses,compartiments,defaut,accord entre scanners non mesuré,,,0.91
+fibreux__n_taches_brunes,compartiments,defaut,accord entre scanners non mesuré,,,1.00
+fibreux__n_vx,compartiments,defaut,accord entre scanners non mesuré,,,0.98
+fibreux__noyau_aire_ec,compartiments,defaut,,,0.74,0.97
+fibreux__noyau_aire_p50,compartiments,defaut,,,0.80,0.95
+fibreux__noyau_aire_p95,compartiments,defaut,,,0.76,0.97
+fibreux__nx_H_moy,compartiments,defaut,,,0.85,0.97
+fibreux__nx_aire_cv,compartiments,un_scanner,"change avec le scanner (accord 0,62) mais reproductible sur un même scan (0,95) : en option pour un centre à un seul scanner",,0.62,0.95
+fibreux__nx_excentricite_med,compartiments,defaut,,,0.83,0.95
+fibreux__nx_solidite_med,compartiments,un_scanner,"change avec le scanner (accord 0,66) mais reproductible sur un même scan (0,95) : en option pour un centre à un seul scanner",,0.66,0.95
+fibreux__part_blanc,compartiments,defaut,,,0.85,0.99
+fibreux__part_brun,compartiments,defaut,,,0.66,0.92
+fibreux__part_brun_peri,compartiments,defaut,accord entre scanners non mesuré,,,0.94
+fibreux__part_chevauchement,compartiments,retiree,"change avec le scanner (accord 0,29) et peu reproductible sur un même scan (0,89)",,0.29,0.89
+fibreux__part_fragments,compartiments,retiree,"change avec le scanner (accord 0,55) et peu reproductible sur un même scan (0,81)",,0.55,0.81
+fibreux__part_pale,compartiments,defaut,,,0.90,0.99
+fibreux__part_saturee,compartiments,defaut,,,0.59,0.95
+fibreux__ratio_vasc_stroma,compartiments,defaut,,,0.63,0.97
+fibreux__rouge_extravasc,compartiments,defaut,,,0.30,0.96
+fibreux__tache_brune_aire_p50,compartiments,retiree,"doublon de fibreux__n_taches_brunes : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",fibreux__n_taches_brunes,,1.00
+fibreux__vx_aire_ec,compartiments,defaut,accord entre scanners non mesuré,,,0.96
+fibreux__vx_aire_max,compartiments,defaut,,,0.51,0.98
+fin_cloisonne_aire_med_um2,compartiments_fins,retiree,définie sur moins de 5 % des tuiles à tous les grossissements,,,
+fin_cloisonne_densite,compartiments_fins,defaut,accord entre scanners non mesuré,,,
+fin_contact_epithelial_lumiere,compartiments_fins,defaut,,,0.83,0.97
+fin_contact_fibreux_vaisseau,compartiments_fins,defaut,accord entre scanners non mesuré,,,0.97
+fin_contact_lymphoide_epithelial,compartiments_fins,defaut,,,0.73,0.86
+fin_loge_amorphe_aire_med_um2,objets,defaut,accord entre scanners non mesuré,,,
+fin_loge_amorphe_densite,objets,defaut,accord entre scanners non mesuré,,,1.00
+fin_loge_cellulaire_aire_med_um2,objets,un_scanner,"change avec le scanner (accord 0,49) mais reproductible sur un même scan (0,92) : en option pour un centre à un seul scanner",,0.49,0.92
+fin_loge_cellulaire_densite,objets,defaut,,,0.88,0.97
+fin_loge_fibreux_aire_med_um2,objets,defaut,accord entre scanners non mesuré,,,
+fin_loge_fibreux_densite,objets,defaut,accord entre scanners non mesuré,,,
+fin_lumiere_aire_med_um2,compartiments_fins,retiree,"change avec le scanner (accord 0,53) et peu reproductible sur un même scan (0,88)",,0.53,0.88
+fin_lumiere_amorphe_aire_med_um2,objets,defaut,,,0.73,0.92
+fin_lumiere_amorphe_bordee_part,objets,un_scanner,"change avec le scanner (accord 0,68) mais reproductible sur un même scan (0,96) : en option pour un centre à un seul scanner",,0.68,0.96
+fin_lumiere_amorphe_densite,objets,defaut,,,0.93,0.99
+fin_lumiere_bord_moy,compartiments_fins,retiree,"change avec le scanner (accord 0,51) et peu reproductible sur un même scan (0,85)",,0.51,0.85
+fin_lumiere_cellulaire_aire_med_um2,objets,un_scanner,"change avec le scanner (accord 0,62) mais reproductible sur un même scan (0,95) : en option pour un centre à un seul scanner",,0.62,0.95
+fin_lumiere_cellulaire_bordee_part,objets,un_scanner,"change avec le scanner (accord 0,65) mais reproductible sur un même scan (0,96) : en option pour un centre à un seul scanner",,0.65,0.96
+fin_lumiere_cellulaire_densite,objets,defaut,,,0.92,0.99
+fin_lumiere_densite,compartiments_fins,defaut,,,0.83,0.97
+fin_lumiere_fibreux_aire_med_um2,objets,un_scanner,"change avec le scanner (accord 0,61) mais reproductible sur un même scan (0,92) : en option pour un centre à un seul scanner",,0.61,0.92
+fin_lumiere_fibreux_bordee_part,objets,un_scanner,"change avec le scanner (accord 0,67) mais reproductible sur un même scan (0,93) : en option pour un centre à un seul scanner",,0.67,0.93
+fin_lumiere_fibreux_densite,objets,defaut,,,0.88,0.99
+fin_part_amorphe,compartiments_fins,defaut,,,0.90,0.99
+fin_part_cloisonne,compartiments_fins,retiree,"doublon de fin_cloisonne_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",fin_cloisonne_densite,,
+fin_part_epithelial,compartiments_fins,retiree,"doublon de comp_cellulaire_part : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",comp_cellulaire_part,0.97,0.99
+fin_part_fibreux,compartiments_fins,defaut,,,0.95,0.99
+fin_part_fond,compartiments_fins,defaut,,,0.91,0.99
+fin_part_lache,compartiments_fins,defaut,,,0.92,0.99
+fin_part_lumiere,compartiments_fins,retiree,"doublon de fin_lumiere_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",fin_lumiere_densite,0.82,0.97
+fin_part_lymphoide,compartiments_fins,retiree,"doublon de fin_contact_lymphoide_epithelial : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",fin_contact_lymphoide_epithelial,0.73,0.85
+fin_part_myxoide,compartiments_fins,defaut,,,0.85,0.99
+fin_part_vaisseau,compartiments_fins,retiree,"doublon de ratio_vasc_stroma : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",ratio_vasc_stroma,,0.99
+fin_vaisseau_aire_med_um2,compartiments_fins,defaut,accord entre scanners non mesuré,,,
+fin_vaisseau_densite,compartiments_fins,defaut,accord entre scanners non mesuré,,,1.00
+glandes_densite,objets,defaut,accord entre scanners non mesuré,,,0.91
+globules_ar_p50,globules,defaut,rare par nature (globules libres) : gardée,,,
+globules_ar_p90,globules,defaut,rare par nature (globules libres) : gardée,,,
+globules_circ_p10,globules,defaut,rare par nature (globules libres) : gardée,,,
+globules_dens,globules,defaut,accord entre scanners non mesuré,,,
+globules_drepano_part,globules,defaut,rare par nature (globules libres) : gardée,,,
+graphe_degre_cv,objets,defaut,,,0.84,0.98
+graphe_degre_moy,objets,defaut,,,0.87,0.98
+hotspot_max,regions,defaut,,,0.84,0.89
+lache_texture_part,energie,defaut,,,0.92,0.99
+marque_ar_g12,marques,defaut,,,0.71,0.96
+marque_ar_g25,marques,defaut,,,0.71,0.86
+marque_ar_g50,marques,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,69) : à reprendre sur de grandes tuiles",,0.69,0.86
+marque_chromatine_g12,marques,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.40,0.82
+marque_chromatine_g25,marques,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.42,0.83
+marque_chromatine_g50,marques,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.33,0.70
+marque_diam_g12,marques,defaut,,,0.76,0.95
+marque_diam_g25,marques,defaut,,,0.77,0.96
+marque_diam_g50,marques,defaut,,,0.73,0.92
+marque_hyper_g12,marques,defaut,,,0.78,0.97
+marque_hyper_g25,marques,defaut,,,0.80,0.96
+marque_hyper_g50,marques,defaut,,,0.81,0.95
+matrice_homogene_part,energie,defaut,,,0.81,0.99
+n_taches_H_intenses,regions,defaut,,,0.82,0.98
+n_taches_brunes,regions,defaut,accord entre scanners non mesuré,,,0.99
+n_vx,regions,defaut,accord entre scanners non mesuré,,,0.99
+nettete_globale,energie,defaut,,,0.96,0.99
+nids_densite,objets,defaut,,,0.48,0.95
+noy_aire_cv,noyaux,defaut,,,0.94,0.99
+noy_amas_dens,noyaux,defaut,,,0.95,0.99
+noy_anisochromie,noyaux,defaut,,,0.94,0.99
+noy_ar_p50,noyaux,defaut,,,0.96,0.99
+noy_chromatine_cv_p50,noyaux,defaut,,,0.80,0.99
+noy_contact_part,noyaux,defaut,,,0.93,0.99
+noy_cyto_E_p50,noyaux,defaut,,,0.77,0.98
+noy_dens,noyaux,defaut,,,0.97,0.99
+noy_diam_p50,noyaux,defaut,,,0.95,0.99
+noy_diam_p90,noyaux,defaut,,,0.95,0.99
+noy_echelle_p50,noyaux,defaut,accord entre scanners non mesuré,,,0.97
+noy_fusiforme_part,noyaux,defaut,,,0.94,0.99
+noy_fusion_part,noyaux,defaut,,,0.83,0.96
+noy_grain_p50,noyaux,defaut,,,0.86,0.98
+noy_grand_part,noyaux,defaut,,,0.92,0.99
+noy_halo_p50,noyaux,defaut,,,0.89,0.98
+noy_hyperchrom_lame_p50,noyaux,defaut,,,0.89,0.99
+noy_hyperchrom_p50,noyaux,defaut,,,0.81,0.99
+noy_lympho_dens,noyaux,defaut,,,0.93,0.99
+noy_mottage_p50,noyaux,defaut,accord entre scanners non mesuré,,,
+noy_motte_unique_part,noyaux,defaut,,,0.76,0.98
+noy_mottes_dens_p50,noyaux,defaut,accord entre scanners non mesuré,,,
+noy_nc_p50,noyaux,defaut,,,0.95,0.99
+noy_nucleole_part,noyaux,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.50,0.92
+noy_objets_p50,noyaux,defaut,,,0.78,0.95
+noy_orient_ordre,noyaux,defaut,,,0.96,0.99
+noy_pale_part,noyaux,defaut,"faite pour x40, stabilité mesurée seulement à x10 et x20 : gardée",,0.63,0.93
+noy_part_surface,noyaux,defaut,,,0.96,0.99
+noy_reponse_rel_p50,noyaux,defaut,,,0.94,0.99
+noy_solidite_p10,noyaux,defaut,,,0.88,0.99
+noy_soude_part,noyaux,defaut,,,0.96,0.99
+noy_vesic_p50,noyaux,defaut,,,0.79,0.98
+noy_vesic_part,noyaux,defaut,,,0.80,0.95
+noyau_aire_ec,regions,defaut,,,0.94,0.99
+noyau_aire_p50,regions,defaut,,,0.94,0.99
+noyau_aire_p95,regions,defaut,,,0.94,0.99
+noyaux_amorphe_part,objets,defaut,,,0.94,0.99
+noyaux_bord_vide_part,objets,defaut,,,0.75,0.98
+noyaux_cellulaire_part,objets,defaut,,,0.97,0.99
+noyaux_fibreux_part,objets,defaut,,,0.90,0.99
+noyaux_vide_part,objets,defaut,accord entre scanners non mesuré,,,
+nx_H_moy,regions,defaut,,,0.92,0.99
+nx_aire_cv,regions,defaut,,,0.91,0.98
+nx_excentricite_med,regions,defaut,,,0.97,0.99
+nx_solidite_med,regions,defaut,,,0.91,0.99
+obj_amorphe_aire_med_um2,objets,retiree,"change avec le scanner (accord 0,45) et peu reproductible sur un même scan (0,85)",,0.45,0.85
+obj_amorphe_allongement_med,objets,un_scanner,"change avec le scanner (accord 0,34) mais reproductible sur un même scan (0,90) : en option pour un centre à un seul scanner",,0.34,0.90
+obj_amorphe_densite,objets,defaut,,,0.86,0.98
+obj_amorphe_solidite_med,objets,retiree,"change avec le scanner (accord 0,47) et peu reproductible sur un même scan (0,89)",,0.47,0.89
+obj_cellulaire_aire_med_um2,objets,un_scanner,"change avec le scanner (accord 0,60) mais reproductible sur un même scan (0,91) : en option pour un centre à un seul scanner",,0.60,0.91
+obj_cellulaire_allongement_med,objets,retiree,"change avec le scanner (accord 0,44) et peu reproductible sur un même scan (0,88)",,0.44,0.88
+obj_cellulaire_densite,objets,defaut,,,0.93,0.98
+obj_cellulaire_solidite_med,objets,retiree,"change avec le scanner (accord 0,29) et peu reproductible sur un même scan (0,80)",,0.29,0.80
+obj_fibreux_aire_med_um2,objets,un_scanner,"change avec le scanner (accord 0,52) mais reproductible sur un même scan (0,91) : en option pour un centre à un seul scanner",,0.52,0.91
+obj_fibreux_allongement_med,objets,un_scanner,"change avec le scanner (accord 0,55) mais reproductible sur un même scan (0,92) : en option pour un centre à un seul scanner",,0.55,0.92
+obj_fibreux_densite,objets,defaut,,,0.90,0.98
+obj_fibreux_solidite_med,objets,un_scanner,"change avec le scanner (accord 0,62) mais reproductible sur un même scan (0,94) : en option pour un centre à un seul scanner",,0.62,0.94
+obj_vide_aire_med_um2,objets,un_scanner,"change avec le scanner (accord 0,63) mais reproductible sur un même scan (0,98) : en option pour un centre à un seul scanner",,0.63,0.98
+obj_vide_allongement_med,objets,un_scanner,"change avec le scanner (accord 0,68) mais reproductible sur un même scan (0,98) : en option pour un centre à un seul scanner",,0.68,0.98
+obj_vide_densite,objets,defaut,,,0.83,0.99
+obj_vide_solidite_med,objets,un_scanner,"change avec le scanner (accord 0,63) mais reproductible sur un même scan (0,97) : en option pour un centre à un seul scanner",,0.63,0.97
+ondulation_angle,courbure,retiree,"change avec le scanner (accord 0,67) et peu reproductible sur un même scan (0,87)",,0.67,0.87
+ondulation_force,courbure,defaut,,,0.70,0.86
+ondulation_periode_um,courbure,defaut,accord entre scanners non mesuré,,,
+part_bend_16um,courbure,defaut,,,0.82,0.90
+part_bend_32um,courbure,defaut,,,0.83,0.86
+part_bend_4um,courbure,defaut,,,0.90,0.98
+part_bend_64um,courbure,defaut,,,0.76,
+part_blanc,regions,retiree,"doublon de part_pale : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",part_pale,0.91,0.99
+part_brun,regions,defaut,,,0.62,0.98
+part_brun_peri,regions,defaut,,,0.46,0.98
+part_chevauchement,regions,defaut,,,0.80,0.96
+part_fragments,regions,defaut,,,0.85,0.97
+part_pale,regions,defaut,,,0.98,0.99
+part_saturee,regions,defaut,,,0.58,0.99
+pavage_clair_25um_allongement_med,pavage,retiree,"change avec le scanner (accord 0,46) et peu reproductible sur un même scan (0,81)",,0.46,0.81
+pavage_clair_25um_cloison_contraste_med,pavage,defaut,,,0.72,0.93
+pavage_clair_25um_contiguite_med,pavage,un_scanner,"change avec le scanner (accord 0,55) mais reproductible sur un même scan (0,90) : en option pour un centre à un seul scanner",,0.55,0.90
+pavage_clair_25um_densite,pavage,defaut,,,0.84,0.98
+pavage_clair_25um_part,pavage,retiree,"doublon de pavage_clair_25um_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",pavage_clair_25um_densite,0.81,0.98
+pavage_clair_25um_solidite_med,pavage,retiree,"change avec le scanner (accord 0,49) et peu reproductible sur un même scan (0,87)",,0.49,0.87
+pavage_clair_25um_taille_cv,pavage,retiree,"change avec le scanner (accord 0,33) et peu reproductible sur un même scan (0,87)",,0.33,0.87
+pavage_clair_25um_voisins_moy,pavage,un_scanner,"change avec le scanner (accord 0,60) mais reproductible sur un même scan (0,95) : en option pour un centre à un seul scanner",,0.60,0.95
+pavage_clair_70um_allongement_med,pavage,retiree,"change avec le scanner (accord 0,35) et peu reproductible sur un même scan (0,64)",,0.35,0.64
+pavage_clair_70um_cloison_contraste_med,pavage,retiree,"change avec le scanner (accord 0,63) et peu reproductible sur un même scan (0,70)",,0.63,0.70
+pavage_clair_70um_contiguite_med,pavage,defaut,,,0.40,0.86
+pavage_clair_70um_densite,pavage,defaut,,,0.85,0.87
+pavage_clair_70um_part,pavage,defaut,,,0.84,0.86
+pavage_clair_70um_solidite_med,pavage,defaut,,,0.54,0.69
+pavage_clair_70um_taille_cv,pavage,defaut,,,0.24,0.64
+pavage_clair_70um_voisins_moy,pavage,defaut,,,0.48,0.78
+pavage_clair_8um_allongement_med,pavage,un_scanner,"change avec le scanner (accord 0,55) mais reproductible sur un même scan (0,90) : en option pour un centre à un seul scanner",,0.55,0.90
+pavage_clair_8um_cloison_contraste_med,pavage,un_scanner,"change avec le scanner (accord 0,69) mais reproductible sur un même scan (0,96) : en option pour un centre à un seul scanner",,0.69,0.96
+pavage_clair_8um_contiguite_med,pavage,un_scanner,"change avec le scanner (accord 0,66) mais reproductible sur un même scan (0,93) : en option pour un centre à un seul scanner",,0.66,0.93
+pavage_clair_8um_densite,pavage,defaut,,,0.90,0.99
+pavage_clair_8um_part,pavage,retiree,"doublon de pavage_clair_8um_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",pavage_clair_8um_densite,0.90,0.99
+pavage_clair_8um_solidite_med,pavage,un_scanner,"change avec le scanner (accord 0,60) mais reproductible sur un même scan (0,92) : en option pour un centre à un seul scanner",,0.60,0.92
+pavage_clair_8um_taille_cv,pavage,retiree,"change avec le scanner (accord 0,38) et peu reproductible sur un même scan (0,89)",,0.38,0.89
+pavage_clair_8um_voisins_moy,pavage,defaut,,,0.71,0.94
+pavage_eosine_25um_allongement_med,pavage,retiree,"change avec le scanner (accord 0,25) et peu reproductible sur un même scan (0,58)",,0.25,0.58
+pavage_eosine_25um_cloison_contraste_med,pavage,defaut,,,0.74,0.89
+pavage_eosine_25um_contiguite_med,pavage,un_scanner,"change avec le scanner (accord 0,57) mais reproductible sur un même scan (0,91) : en option pour un centre à un seul scanner",,0.57,0.91
+pavage_eosine_25um_densite,pavage,defaut,,,0.83,0.97
+pavage_eosine_25um_part,pavage,defaut,,,0.84,0.98
+pavage_eosine_25um_solidite_med,pavage,un_scanner,"change avec le scanner (accord 0,43) mais reproductible sur un même scan (0,90) : en option pour un centre à un seul scanner",,0.43,0.90
+pavage_eosine_25um_taille_cv,pavage,retiree,"change avec le scanner (accord 0,38) et peu reproductible sur un même scan (0,82)",,0.38,0.82
+pavage_eosine_25um_voisins_moy,pavage,un_scanner,"change avec le scanner (accord 0,61) mais reproductible sur un même scan (0,96) : en option pour un centre à un seul scanner",,0.61,0.96
+pavage_eosine_70um_allongement_med,pavage,retiree,"change avec le scanner (accord 0,38) et peu reproductible sur un même scan (0,78)",,0.38,0.78
+pavage_eosine_70um_cloison_contraste_med,pavage,retiree,"change avec le scanner (accord 0,51) et peu reproductible sur un même scan (0,67)",,0.51,0.67
+pavage_eosine_70um_contiguite_med,pavage,defaut,,,0.15,
+pavage_eosine_70um_densite,pavage,defaut,,,0.81,0.91
+pavage_eosine_70um_part,pavage,defaut,,,0.81,0.92
+pavage_eosine_70um_solidite_med,pavage,defaut,,,0.18,
+pavage_eosine_70um_taille_cv,pavage,defaut,,,0.05,
+pavage_eosine_70um_voisins_moy,pavage,defaut,,,0.23,
+pavage_eosine_8um_allongement_med,pavage,retiree,"change avec le scanner (accord 0,34) et peu reproductible sur un même scan (0,80)",,0.34,0.80
+pavage_eosine_8um_cloison_contraste_med,pavage,defaut,,,0.81,0.96
+pavage_eosine_8um_contiguite_med,pavage,un_scanner,"change avec le scanner (accord 0,59) mais reproductible sur un même scan (0,94) : en option pour un centre à un seul scanner",,0.59,0.94
+pavage_eosine_8um_densite,pavage,defaut,,,0.89,0.99
+pavage_eosine_8um_part,pavage,retiree,"doublon de pavage_eosine_8um_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",pavage_eosine_8um_densite,0.89,0.99
+pavage_eosine_8um_solidite_med,pavage,defaut,,,0.72,0.95
+pavage_eosine_8um_taille_cv,pavage,retiree,"change avec le scanner (accord 0,30) et peu reproductible sur un même scan (0,87)",,0.30,0.87
+pavage_eosine_8um_voisins_moy,pavage,un_scanner,"change avec le scanner (accord 0,62) mais reproductible sur un même scan (0,96) : en option pour un centre à un seul scanner",,0.62,0.96
+pavage_safran_25um_allongement_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_cloison_contraste_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_contiguite_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_densite,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_part,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_solidite_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_taille_cv,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_25um_voisins_moy,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_allongement_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_cloison_contraste_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_contiguite_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_densite,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_part,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_solidite_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_taille_cv,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_70um_voisins_moy,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_allongement_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_cloison_contraste_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_contiguite_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_densite,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_part,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_solidite_med,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_taille_cv,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_safran_8um_voisins_moy,pavage,defaut,accord entre scanners non mesuré,,,
+pavage_sombre_25um_allongement_med,pavage,retiree,"change avec le scanner (accord 0,33) et peu reproductible sur un même scan (0,59)",,0.33,0.59
+pavage_sombre_25um_cloison_contraste_med,pavage,retiree,"change avec le scanner (accord 0,54) et peu reproductible sur un même scan (0,81)",,0.54,0.81
+pavage_sombre_25um_contiguite_med,pavage,retiree,"change avec le scanner (accord 0,54) et peu reproductible sur un même scan (0,89)",,0.54,0.89
+pavage_sombre_25um_densite,pavage,retiree,"doublon de pavage_sombre_25um_part : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",pavage_sombre_25um_part,0.74,0.87
+pavage_sombre_25um_part,pavage,defaut,,,0.77,0.86
+pavage_sombre_25um_solidite_med,pavage,un_scanner,"change avec le scanner (accord 0,60) mais reproductible sur un même scan (0,91) : en option pour un centre à un seul scanner",,0.60,0.91
+pavage_sombre_25um_taille_cv,pavage,un_scanner,"change avec le scanner (accord 0,38) mais reproductible sur un même scan (0,90) : en option pour un centre à un seul scanner",,0.38,0.90
+pavage_sombre_25um_voisins_moy,pavage,defaut,,,0.72,0.90
+pavage_sombre_70um_allongement_med,pavage,defaut,,,0.20,
+pavage_sombre_70um_cloison_contraste_med,pavage,defaut,,,0.40,
+pavage_sombre_70um_contiguite_med,pavage,defaut,,,0.13,
+pavage_sombre_70um_densite,pavage,defaut,,,0.72,0.77
+pavage_sombre_70um_part,pavage,retiree,"doublon de pavage_sombre_70um_densite : même classement des tuiles (corrélation de rang d'au moins 0,95 sur les lames HES annotées et sur le corpus public)",pavage_sombre_70um_densite,0.72,0.78
+pavage_sombre_70um_solidite_med,pavage,defaut,,,0.24,
+pavage_sombre_70um_taille_cv,pavage,defaut,,,0.06,
+pavage_sombre_70um_voisins_moy,pavage,defaut,,,0.19,
+pavage_sombre_8um_allongement_med,pavage,un_scanner,"change avec le scanner (accord 0,62) mais reproductible sur un même scan (0,93) : en option pour un centre à un seul scanner",,0.62,0.93
+pavage_sombre_8um_cloison_contraste_med,pavage,defaut,,,0.73,0.93
+pavage_sombre_8um_contiguite_med,pavage,un_scanner,"change avec le scanner (accord 0,61) mais reproductible sur un même scan (0,97) : en option pour un centre à un seul scanner",,0.61,0.97
+pavage_sombre_8um_densite,pavage,defaut,,,0.84,0.99
+pavage_sombre_8um_part,pavage,defaut,,,0.83,0.98
+pavage_sombre_8um_solidite_med,pavage,un_scanner,"change avec le scanner (accord 0,68) mais reproductible sur un même scan (0,95) : en option pour un centre à un seul scanner",,0.68,0.95
+pavage_sombre_8um_taille_cv,pavage,un_scanner,"change avec le scanner (accord 0,33) mais reproductible sur un même scan (0,91) : en option pour un centre à un seul scanner",,0.33,0.91
+pavage_sombre_8um_voisins_moy,pavage,un_scanner,"change avec le scanner (accord 0,61) mais reproductible sur un même scan (0,94) : en option pour un centre à un seul scanner",,0.61,0.94
+persistance_um,courbure,defaut,,,0.97,0.99
+pigment_cell_dens,pigment,defaut,accord entre scanners non mesuré,,,0.86
+pigment_cell_part,pigment,defaut,accord entre scanners non mesuré,,,0.86
+pigment_polarite_med,pigment,defaut,accord entre scanners non mesuré,,,
+pigment_q_med,pigment,defaut,accord entre scanners non mesuré,,,
+polarite_E_16um,polarite,defaut,,,0.87,0.98
+polarite_E_1um,polarite,defaut,,,0.94,0.99
+polarite_E_32um,polarite,defaut,,,0.90,0.98
+polarite_E_4um,polarite,defaut,,,0.89,0.99
+polarite_E_64um,polarite,defaut,,,0.86,
+polarite_H_16um,polarite,defaut,,,0.88,0.96
+polarite_H_1um,polarite,defaut,,,0.93,0.99
+polarite_H_32um,polarite,defaut,,,0.87,0.97
+polarite_H_4um,polarite,defaut,,,0.92,0.99
+polarite_H_64um,polarite,defaut,,,0.86,
+polarite_S_16um,polarite,defaut,accord entre scanners non mesuré,,,
+polarite_S_1um,polarite,defaut,accord entre scanners non mesuré,,,
+polarite_S_32um,polarite,defaut,accord entre scanners non mesuré,,,
+polarite_S_4um,polarite,defaut,accord entre scanners non mesuré,,,
+polarite_S_64um,polarite,defaut,accord entre scanners non mesuré,,,
+polarite_T_16um,polarite,defaut,,,0.85,0.97
+polarite_T_1um,polarite,defaut,,,0.94,0.99
+polarite_T_32um,polarite,defaut,,,0.86,0.98
+polarite_T_4um,polarite,defaut,,,0.85,0.99
+polarite_T_64um,polarite,defaut,,,0.86,
+radial_part,tourbillons,retiree,"change avec le scanner (accord 0,53) et peu reproductible sur un même scan (0,73)",,0.53,0.73
+ratio_vasc_stroma,regions,defaut,,,0.62,0.99
+rouge_extravasc,regions,defaut,,,0.80,0.99
+safran_courbure_bend_16um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_16um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_32um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_32um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_4um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_4um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_64um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_bend_64um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_16um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_16um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_32um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_32um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_4um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_4um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_64um_p50,courbure,defaut,accord entre scanners non mesuré,,,
+safran_courbure_splay_64um_p90,courbure,defaut,accord entre scanners non mesuré,,,
+safran_fibres_part,courbure,defaut,accord entre scanners non mesuré,,,
+safran_ondulation_angle,courbure,defaut,accord entre scanners non mesuré,,,
+safran_ondulation_force,courbure,defaut,accord entre scanners non mesuré,,,
+safran_ondulation_periode_um,courbure,defaut,accord entre scanners non mesuré,,,
+safran_part_bend_16um,courbure,defaut,accord entre scanners non mesuré,,,
+safran_part_bend_32um,courbure,defaut,accord entre scanners non mesuré,,,
+safran_part_bend_4um,courbure,defaut,accord entre scanners non mesuré,,,
+safran_part_bend_64um,courbure,defaut,accord entre scanners non mesuré,,,
+safran_persistance_um,courbure,defaut,accord entre scanners non mesuré,,,
+semisH_creux,semis,defaut,,,0.92,0.99
+semisH_maille_um,semis,defaut,,,0.89,0.96
+semisH_oscillations,semis,defaut,accord entre scanners non mesuré,,,0.85
+semisH_pic,semis,defaut,,,0.94,0.99
+semisH_psi6_global,semis,defaut,,,0.90,0.94
+semis_aire_cv,semis,defaut,,,0.90,0.97
+semis_fusiformes_aire_cv,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,19) : à reprendre sur de grandes tuiles",,0.19,0.68
+semis_fusiformes_g_oscillations,semis,defaut,accord entre scanners non mesuré,,,0.69
+semis_fusiformes_g_pic,semis,defaut,,,0.71,0.92
+semis_fusiformes_g_trou,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,35) : à reprendre sur de grandes tuiles",,0.35,0.78
+semis_fusiformes_maille_um,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,37) : à reprendre sur de grandes tuiles",,0.37,0.70
+semis_fusiformes_ppv_cv,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,59) : à reprendre sur de grandes tuiles",,0.59,0.80
+semis_fusiformes_ppv_med_um,semis,defaut,,,0.85,0.97
+semis_fusiformes_psi6_med,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,12) : à reprendre sur de grandes tuiles",,0.12,0.75
+semis_fusiformes_voisins_6_part,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,29) : à reprendre sur de grandes tuiles",,0.29,0.69
+semis_g_oscillations,semis,defaut,accord entre scanners non mesuré,,,0.82
+semis_g_pic,semis,defaut,,,0.86,0.97
+semis_g_trou,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,60) : à reprendre sur de grandes tuiles",,0.60,0.84
+semis_lymphos_aire_cv,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,12) : à reprendre sur de grandes tuiles",,0.12,0.73
+semis_lymphos_g_oscillations,semis,defaut,accord entre scanners non mesuré,,,0.86
+semis_lymphos_g_pic,semis,defaut,,,0.73,0.97
+semis_lymphos_g_trou,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,49) : à reprendre sur de grandes tuiles",,0.49,0.92
+semis_lymphos_maille_um,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,60) : à reprendre sur de grandes tuiles",,0.60,0.89
+semis_lymphos_ppv_cv,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,58) : à reprendre sur de grandes tuiles",,0.58,0.84
+semis_lymphos_ppv_med_um,semis,defaut,,,0.85,0.98
+semis_lymphos_psi6_med,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,19) : à reprendre sur de grandes tuiles",,0.19,0.77
+semis_lymphos_voisins_6_part,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,30) : à reprendre sur de grandes tuiles",,0.30,0.74
+semis_maille_um,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,58) : à reprendre sur de grandes tuiles",,0.58,0.83
+semis_ppv_cv,semis,defaut,,,0.97,0.98
+semis_ppv_med_um,semis,defaut,,,0.96,0.99
+semis_psi6_med,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,63) : à reprendre sur de grandes tuiles",,0.63,0.86
+semis_ronds_aire_cv,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,59) : à reprendre sur de grandes tuiles",,0.59,0.94
+semis_ronds_g_oscillations,semis,defaut,accord entre scanners non mesuré,,,0.82
+semis_ronds_g_pic,semis,defaut,,,0.85,0.97
+semis_ronds_g_trou,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,56) : à reprendre sur de grandes tuiles",,0.56,0.88
+semis_ronds_maille_um,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,48) : à reprendre sur de grandes tuiles",,0.48,0.89
+semis_ronds_ppv_cv,semis,defaut,,,0.94,0.97
+semis_ronds_ppv_med_um,semis,defaut,,,0.94,0.99
+semis_ronds_psi6_med,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,33) : à reprendre sur de grandes tuiles",,0.33,0.89
+semis_ronds_voisins_6_part,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,68) : à reprendre sur de grandes tuiles",,0.68,0.93
+semis_voisins_6_part,semis,defaut,,,0.90,0.97
+semis_x_fusiformes_ronds_g10,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,68) : à reprendre sur de grandes tuiles",,0.68,0.96
+semis_x_lymphos_ronds_g10,semis,grande_surface,"trop peu de noyaux dans une tuile (accord entre scanners 0,54) : à reprendre sur de grandes tuiles",,0.54,0.92
+spectre_energie_E,energie,defaut,,,0.94,0.99
+spectre_energie_H,energie,defaut,,,0.93,0.99
+spectre_energie_S,energie,defaut,accord entre scanners non mesuré,,,
+spectre_energie_T,energie,defaut,,,0.96,0.99
+spiralite_med,tourbillons,retiree,"change avec le scanner (accord 0,67) et peu reproductible sur un même scan (0,80)",,0.67,0.80
+tache_brune_aire_p50,regions,defaut,,,0.47,0.99
+tourbillon_E_100um_moy,tourbillons,defaut,,,0.97,0.99
+tourbillon_E_15um_moy,tourbillons,defaut,,,0.96,0.99
+tourbillon_E_200um_moy,tourbillons,defaut,,,0.82,
+tourbillon_E_40um_moy,tourbillons,defaut,,,0.97,0.99
+tourbillon_H_100um_moy,tourbillons,defaut,,,0.98,0.99
+tourbillon_H_15um_moy,tourbillons,defaut,,,0.97,0.99
+tourbillon_H_200um_moy,tourbillons,defaut,,,0.92,
+tourbillon_H_40um_moy,tourbillons,defaut,,,0.98,0.99
+tourbillon_S_100um_moy,tourbillons,defaut,accord entre scanners non mesuré,,,
+tourbillon_S_15um_moy,tourbillons,defaut,accord entre scanners non mesuré,,,
+tourbillon_S_200um_moy,tourbillons,defaut,accord entre scanners non mesuré,,,
+tourbillon_S_40um_moy,tourbillons,defaut,accord entre scanners non mesuré,,,
+vide_vrai_part,energie,defaut,,,0.95,0.99
+vortex_E_100um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vortex_E_15um_densite,tourbillons,defaut,,,0.84,0.93
+vortex_E_200um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vortex_E_40um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,0.83
+vortex_H_100um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,1.00
+vortex_H_15um_densite,tourbillons,defaut,,,0.88,0.92
+vortex_H_200um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vortex_H_40um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,0.72
+vortex_S_100um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vortex_S_15um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vortex_S_200um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vortex_S_40um_densite,tourbillons,defaut,accord entre scanners non mesuré,,,
+vx_aire_ec,regions,defaut,,,0.54,0.98
+vx_aire_max,regions,defaut,,,0.62,0.99
+cercle_clair_13um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_13um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_13um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_13um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_20um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_20um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_20um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_20um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_30um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_30um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_30um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_30um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_45um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_clair_45um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_45um_moy,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_sombre_45um_p99,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_rayon_um,cercles,defaut,accord entre scanners non mesuré,,,
+cercle_rayon_etendue,cercles,defaut,accord entre scanners non mesuré,,,
+lamelles_elast_mm_mm2,lamelles,defaut,,,0.74,0.98
+lamelles_neutres_part,lamelles,defaut,,,0.92,0.99

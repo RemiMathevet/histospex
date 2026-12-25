@@ -35,6 +35,49 @@ def safran(d):
     return d.get("_safran", True)
 
 
+BORD_NET, BRUT_VERRE, BRUT_PALE, BORD_MIN_UM2, PLAGE_MIN_UM2 = 4e-3, 0.02, 0.03, 40.0, 150.0
+
+
+def matiere(d, mpp):
+    """Carte où « moins de 0,08 » veut dire vide (24/12/2026 : l'énergie du blanc). Une plage pâle est un vide si son bord est net : moyenne sur
+    le bord du carré du DoG 2-4 µm du blanc, 1 − T / 0,4 borné, >= BORD_NET. Bord mou ou absent (gelée de Wharton, verre plein champ) : sur l'HES, vide
+    seulement si la densité optique brute, d'avant le gain de lame, est celle du verre ; sur l'H&E, vide si la plage n'a pas de bord dans l'image.
+    Le reste est de la matière pâle : la carte y est relevée au-dessus du seuil. Plages de moins de PLAGE_MIN_UM2 : T inchangé (netteté mesurée au-dessus
+    seulement ; plus bas, le DoG 2-4 µm efface le bord des petites lumières)."""
+    return garder(d, "_matiere", lambda: _matiere(d, mpp))
+
+
+def _matiere(d, mpp):
+    T = np.asarray(d["T"], float)
+    if mpp > 4:                                          # au-delà, 2 µm ne font plus un demi-pixel : aucun bord n'est net
+        return T
+    hes = safran(d) and "_brut" in d
+    g = lambda a, um: ndi.gaussian_filter(a, max(0.5, um / mpp), mode="reflect")
+    T2 = g(T, 2.0)
+    pale = T2 < 0.08
+    if hes:
+        R2 = g(np.linalg.norm(np.asarray(d["_brut"]["od"], float), axis=-1), 2.0)
+        pale |= R2 < BRUT_PALE
+    lab, n = ndi.label(pale)
+    if not n:
+        return T
+    blanc = np.clip(1 - T / 0.4, 0, 1)
+    D, M, it = (g(blanc, 2.0) - g(blanc, 4.0)) ** 2, T.copy(), max(1, int(round(2 / mpp)))
+    aire = np.bincount(lab.ravel())
+    for k, sl in enumerate(ndi.find_objects(lab), 1):
+        if aire[k] * mpp ** 2 < PLAGE_MIN_UM2:
+            continue
+        s = tuple(slice(max(0, q.start - 2 * it), q.stop + 2 * it) for q in sl)
+        m = lab[s] == k
+        bord = ndi.binary_dilation(m, iterations=it) & ~ndi.binary_erosion(m, iterations=it, border_value=1)
+        vu = bord.sum() * mpp ** 2 >= BORD_MIN_UM2
+        if (vu and D[s][bord].mean() >= BORD_NET) or (np.median(R2[s][m]) < BRUT_VERRE if hes else not vu):
+            M[s][m & (T2[s] >= 0.08)] = 0.0              # verre que le gain de lame faisait passer pour du tissu
+        else:
+            M[s][m] = np.maximum(M[s][m], 0.1)
+    return M
+
+
 def canal(d, x):
     """Nom du canal de d dont x est le tableau même (pas une copie), sinon None."""
     return next((c for c in ("H", "E", "T", "S") if d.get(c) is x), None) if d is not None else None

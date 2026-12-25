@@ -22,6 +22,8 @@ import couplage as CP
 import polarite as PO
 import pigment as PG
 import globules as GL
+import cercles as CE
+import lamelles as LA
 
 
 def main():
@@ -48,7 +50,7 @@ def main():
                  else p[1:-1].split("|") if p.startswith("<") else [p] for p in parts]
         return {"".join(c) for c in itertools.product(*choix)}
     catalogue_nouvelles = set().union(*(etendre(n.strip()) for v in C.NOUVELLES.values() for g, _ in v for n in g.split(",")))
-    code = set(AN.noms()) | set(EN.noms()) | set(TB.noms()) | set(CB.noms()) | set(PV.noms()) | set(SM.noms()) | set(CO.noms()) | set(OB.noms()) | set(NY.noms()) | set(NC.noms()) | set(CF.noms()) | set(DBR.noms()) | set(PG.noms()) | set(GL.noms()) | set(MQ.noms()) | set(CP.noms()) | set(PO.noms())
+    code = set(AN.noms()) | set(EN.noms()) | set(TB.noms()) | set(CB.noms()) | set(PV.noms()) | set(SM.noms()) | set(CO.noms()) | set(OB.noms()) | set(NY.noms()) | set(NC.noms()) | set(CF.noms()) | set(DBR.noms()) | set(PG.noms()) | set(GL.noms()) | set(MQ.noms()) | set(CP.noms()) | set(PO.noms()) | set(CE.noms()) | set(LA.noms())
     assert catalogue_nouvelles == code, (f"codées hors catalogue : {sorted(code - catalogue_nouvelles)} ; "
                                          f"catalogue sans code : {sorted(catalogue_nouvelles - code)}")
     assert set(C.NOUVELLES) <= set(C.TYPES)
