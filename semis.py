@@ -27,7 +27,7 @@ Invariance D4 vérifiée par test_semis.py.
 import numpy as np
 from scipy import ndimage as ndi
 from scipy.signal import find_peaks
-from scipy.spatial import Delaunay, cKDTree
+from scipy.spatial import Delaunay, QhullError, cKDTree
 
 import dims_determ as DD
 import noyaux as NX
@@ -171,8 +171,10 @@ def _autocorrelation(tissu, mpp):
 def correlation_croisee(pa_um, pb_um, tissu, mpp, r_um):
     """g croisé moyen sous r_um : paires (a, b) observées / attendues si a et b étaient semés indépendamment au hasard dans
     le masque (λa λb × autocorrélation du masque sur le disque) ; > 1 = attraction (lymphocytes au contact des ronds)."""
-    ac, rr = _autocorrelation(tissu, mpp)
     A = tissu.sum()
+    if A == 0:
+        return np.nan
+    ac, rr = _autocorrelation(tissu, mpp)
     attendu = len(pa_um) * len(pb_um) * ac[rr <= r_um].sum() / A ** 2
     obs = sum(len(v) for v in cKDTree(pa_um).query_ball_tree(cKDTree(pb_um), r_um))
     return float(obs / attendu) if attendu > 0 else np.nan
@@ -182,8 +184,11 @@ def correlation_paires(p_um, tissu, mpp, r_max):
     """g(r) aux centres des anneaux de largeur DR_UM ; attente sous semis aléatoire dans le masque = λ² × somme de
     l'autocorrélation du masque sur l'anneau (calculée par FFT)."""
     m = tissu.astype(float)
-    ac, rr = _autocorrelation(tissu, mpp)
     bords = np.arange(0, r_max + DR_UM, DR_UM)
+    centres = (bords[:-1] + bords[1:]) / 2
+    if m.sum() == 0:
+        return centres, np.full(len(centres), np.nan)
+    ac, rr = _autocorrelation(tissu, mpp)
     attendu = np.histogram(rr, bords, weights=ac)[0]                       # px² × px de décalage, par anneau
     n = len(p_um)
     lam = n / (m.sum() * mpp ** 2)
@@ -192,7 +197,7 @@ def correlation_paires(p_um, tissu, mpp, r_max):
     dist = np.linalg.norm(p_um[paires[:, 0]] - p_um[paires[:, 1]], axis=1)
     obs = 2 * np.histogram(dist, bords)[0]
     g = np.where(attendu > 0, obs / np.maximum(attendu, 1e-12), np.nan)
-    return (bords[:-1] + bords[1:]) / 2, g
+    return centres, g
 
 
 def semis(norm, img, mpp, I0=None, d=None, ref_lame=None):
@@ -221,7 +226,8 @@ def statistiques(c, tissu, mpp, pre):
     p = c * mpp
     dd = cKDTree(p).query(p, 2)[0][:, 1]
     ppv = float(np.median(dd))
-    f[f"{pre}ppv_med_um"], f[f"{pre}ppv_cv"] = ppv, float(dd.std() / dd.mean())
+    f[f"{pre}ppv_med_um"] = ppv
+    f[f"{pre}ppv_cv"] = float(dd.std() / dd.mean()) if dd.mean() > 0 else np.nan
     r_max = min(R_MAX_UM, min(h, w) * mpp / 3)
     if r_max >= 3 * DR_UM:
         r, g = correlation_paires(p, tissu, mpp, r_max)
@@ -236,32 +242,36 @@ def statistiques(c, tissu, mpp, pre):
             gl = ndi.gaussian_filter1d(g[r > 0.5 * r[i]], 1.5)       # anneaux de 1 µm : g bruité sans lissage
             f[f"{pre}g_oscillations"] = float(len(find_peaks(gl, height=1.1, prominence=0.15)[0]))
     if len(p) >= 4:
-        tri = Delaunay(p)
-        s = tri.simplices
-        long_ = lambda a, b: np.linalg.norm(p[s[:, a]] - p[s[:, b]], axis=1)
-        s = s[np.maximum.reduce([long_(0, 1), long_(1, 2), long_(0, 2)]) <= 2.5 * ppv]
-        if len(s):
-            voisins = [set() for _ in range(len(p))]
-            aire = np.zeros(len(p))
-            u, v = p[s[:, 1]] - p[s[:, 0]], p[s[:, 2]] - p[s[:, 0]]            # np.cross en 2D n'existe plus depuis numpy 2.5
-            a_tri = 0.5 * np.abs(u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0])
-            for k in range(3):
-                np.add.at(aire, s[:, k], a_tri / 3)
-                for j in range(3):
-                    if j != k:
-                        for a, b in zip(s[:, k], s[:, j]):
-                            voisins[a].add(b)
-            coque = set(np.unique(tri.convex_hull))
-            marge = ppv / mpp
-            inter = [i for i in range(len(p)) if i not in coque and len(voisins[i]) >= 3
-                     and marge <= c[i, 0] <= h - 1 - marge and marge <= c[i, 1] <= w - 1 - marge]
-            if len(inter) >= 3:
-                psi = []
-                for i in inter:
-                    v = p[list(voisins[i])] - p[i]
-                    psi.append(abs(np.exp(6j * np.arctan2(v[:, 0], v[:, 1])).mean()))
-                f[f"{pre}psi6_med"] = float(np.median(psi))
-                f[f"{pre}voisins_6_part"] = float(np.mean([len(voisins[i]) == 6 for i in inter]))
-                a = aire[inter]
-                f[f"{pre}aire_cv"] = float(a.std() / a.mean())
+        try:
+            tri = Delaunay(p)
+        except QhullError:
+            tri = None
+        if tri is not None:
+            s = tri.simplices
+            long_ = lambda a, b: np.linalg.norm(p[s[:, a]] - p[s[:, b]], axis=1)
+            s = s[np.maximum.reduce([long_(0, 1), long_(1, 2), long_(0, 2)]) <= 2.5 * ppv]
+            if len(s):
+                voisins = [set() for _ in range(len(p))]
+                aire = np.zeros(len(p))
+                u, v = p[s[:, 1]] - p[s[:, 0]], p[s[:, 2]] - p[s[:, 0]]            # np.cross en 2D n'existe plus depuis numpy 2.5
+                a_tri = 0.5 * np.abs(u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0])
+                for k in range(3):
+                    np.add.at(aire, s[:, k], a_tri / 3)
+                    for j in range(3):
+                        if j != k:
+                            for a, b in zip(s[:, k], s[:, j]):
+                                voisins[a].add(b)
+                coque = set(np.unique(tri.convex_hull))
+                marge = ppv / mpp
+                inter = [i for i in range(len(p)) if i not in coque and len(voisins[i]) >= 3
+                         and marge <= c[i, 0] <= h - 1 - marge and marge <= c[i, 1] <= w - 1 - marge]
+                if len(inter) >= 3:
+                    psi = []
+                    for i in inter:
+                        v = p[list(voisins[i])] - p[i]
+                        psi.append(abs(np.exp(6j * np.arctan2(v[:, 0], v[:, 1])).mean()))
+                    f[f"{pre}psi6_med"] = float(np.median(psi))
+                    f[f"{pre}voisins_6_part"] = float(np.mean([len(voisins[i]) == 6 for i in inter]))
+                    a = aire[inter]
+                    f[f"{pre}aire_cv"] = float(a.std() / a.mean()) if a.mean() > 0 else np.nan
     return f

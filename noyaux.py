@@ -229,6 +229,8 @@ def mediane_par_etiquette(val, lab, ids):
     étiquette de ids, sur les seuls pixels étiquetés (au lieu de ndi.median qui trie l'image entière)."""
     k = lab > 0
     v, l = val[k], lab[k]
+    if not len(v):
+        return np.full(len(ids), np.nan)
     o = np.lexsort((v, l))
     v, l = v[o], l[o]
     debut = np.searchsorted(l, ids, "left"); fin = np.searchsorted(l, ids, "right")
@@ -637,7 +639,7 @@ def noyaux(norm, img, mpp, I0=None, d=None, ref_lame=None):
     f["noy_ar_p50"] = np.median(m["ar"])
     f["noy_solidite_p10"] = np.percentile(m["sol"], 10)
     f["noy_hyperchrom_p50"] = np.nanmedian(m["hyper"]) if np.isfinite(m["hyper"]).any() else np.nan
-    f["noy_anisochromie"] = m["Hm"].std() / m["Hm"].mean() if n > 2 else np.nan
+    f["noy_anisochromie"] = m["Hm"].std() / m["Hm"].mean() if n > 2 and m["Hm"].mean() > 0 else np.nan
     ty = types(m)
     f["noy_lympho_dens"] = ty["lympho"].sum() / aire_mm2
     f["noy_fusiforme_part"] = float(ty["fusiforme"].mean())

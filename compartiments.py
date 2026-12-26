@@ -35,27 +35,29 @@ SIGMA_NOY_UM, SEUIL_NOY, RHO_COH_UM, SEUIL_COH, T_VIDE, MIN_PART = 10.0, 0.13, 8
 # 0,08 n'en perd pas et prend tout le verre
 
 
-def noms_regions():
-    import chroma
-    S = np.column_stack([[0.65, 0.70, 0.29], [0.09, 0.99, 0.11], [0.10, 0.21, 0.97]])
-    S /= np.linalg.norm(S, axis=0)
-    I0 = np.array([240., 240., 240.])
-    norm = chroma.CHROMA({"I0": I0.tolist(), "stats": {"mu": [0.] * 3, "sigma": [1.] * 3}, "stain_vectors": dict(zip("HES", S.T.tolist()))})
-    od = np.zeros((64, 64, 3)) + 0.35 * S[:, 1]
-    od[20:26, 20:26] = 0.9 * S[:, 0]
-    img = np.clip(I0 * 10.0 ** -od, 0, 255).astype(np.uint8)
-    return sorted(DD.regions(norm, img, np.ones((64, 64), int), mpp=0.5, I0=I0)[1])
-
-
 _NR = None
 
 
-def noms():
+def noms_regions():
     global _NR
-    _NR = _NR or noms_regions()
+    if _NR is None:
+        import chroma
+        S = np.column_stack([[0.65, 0.70, 0.29], [0.09, 0.99, 0.11], [0.10, 0.21, 0.97]])
+        S /= np.linalg.norm(S, axis=0)
+        I0 = np.array([240., 240., 240.])
+        norm = chroma.CHROMA({"I0": I0.tolist(), "stats": {"mu": [0.] * 3, "sigma": [1.] * 3}, "stain_vectors": dict(zip("HES", S.T.tolist()))})
+        od = np.zeros((64, 64, 3)) + 0.35 * S[:, 1]
+        od[20:26, 20:26] = 0.9 * S[:, 0]
+        img = np.clip(I0 * 10.0 ** -od, 0, 255).astype(np.uint8)
+        _NR = tuple(sorted(DD.regions(norm, img, np.ones((64, 64), int), mpp=0.5, I0=I0)[1]))
+    return list(_NR)
+
+
+def noms():
+    nr = noms_regions()
     paires = [(a, b) for a in NOMS_K for b in NOMS_K if a < b]
     return ([f"comp_{NOMS_K[k]}_part" for k in NOMS_K] + [f"contact_{NOMS_K[a]}_{NOMS_K[b]}_mm" for a, b in paires]
-            + [f"{NOMS_K[k]}__{n}" for k in MESURES_K for n in _NR])
+            + [f"{NOMS_K[k]}__{n}" for k in MESURES_K for n in nr])
 
 
 def carte(norm, img, mpp, I0=None, d=None, ref_lame=None):

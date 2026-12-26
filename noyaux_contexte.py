@@ -35,7 +35,7 @@ Invariance D4 vérifiée par test_noyaux_contexte.py (et témoin isotrope).
 """
 import numpy as np
 from scipy import ndimage as ndi
-from scipy.spatial import Delaunay, cKDTree
+from scipy.spatial import Delaunay, QhullError, cKDTree
 
 import noyaux as NX
 from compartiments import MIN_PART, NOMS_K, RHO_COH_UM, carte
@@ -136,33 +136,37 @@ def noyaux_contexte(norm, img, mpp, I0=None, d=None, ref_lame=None):
     if n >= 4:
         p = cen * mpp
         ppv = float(np.median(cKDTree(p).query(p, 2)[0][:, 1]))
-        tri = Delaunay(p).simplices
-        ar_ = np.unique(np.sort(np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [0, 2]]]), 1), axis=0)
-        ar_ = ar_[np.linalg.norm(p[ar_[:, 0]] - p[ar_[:, 1]], axis=1) <= 2.5 * ppv]
-        if vide.any():
-            cel = (kn == 2) & ~ty["lympho"]
-            bord = cel & (dv <= np.maximum(1.5 * m["diam"], 6.0))
-            if bord.any() and cel.sum() >= N_MIN_K:
-                rang = np.full(n, -1)
-                rang[bord] = 0
-                e = ar_[cel[ar_[:, 0]] & cel[ar_[:, 1]]]
-                front, r = np.flatnonzero(bord), 0
-                while len(front):
-                    r += 1
-                    nv = np.concatenate([e[np.isin(e[:, 0], front), 1], e[np.isin(e[:, 1], front), 0]])
-                    nv = np.unique(nv[rang[nv] < 0])
-                    rang[nv] = r
-                    front = nv
-                rg = rang[rang >= 0]
-                f["ctx_strates_p50"], f["ctx_strates_p90"] = float(np.median(rg)), float(np.percentile(rg, 90))
-        e = ar_[al[ar_[:, 0]] & al[ar_[:, 1]]]
-        if len(e) >= 3:
-            par = np.real(a2[e[:, 0]] * np.conj(a2[e[:, 1]]))
-            f["ctx_axes_voisins_cos2"] = float(par.mean())
-            lien = np.exp(2j * np.arctan2(cen[e[:, 1], 0] - cen[e[:, 0], 0], cen[e[:, 1], 1] - cen[e[:, 0], 1]))
-            axe = a2[e[:, 0]] + a2[e[:, 1]]
-            cote = np.real(axe / np.maximum(np.abs(axe), 1e-12) * np.conj(lien)) <= -0.5   # lien à > 60° de l'axe
-            grand = m["diam"] * np.sqrt(m["ar"])                                          # grand axe ≈ Ø équivalent × √ar
-            cote &= np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1) <= 0.5 * (grand[e[:, 0]] + grand[e[:, 1]])
-            f["ctx_palissade"] = float(((par >= ALIGNE) & cote).mean())
+        try:
+            tri = Delaunay(p).simplices
+        except QhullError:
+            tri = None
+        if tri is not None:
+            ar_ = np.unique(np.sort(np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [0, 2]]]), 1), axis=0)
+            ar_ = ar_[np.linalg.norm(p[ar_[:, 0]] - p[ar_[:, 1]], axis=1) <= 2.5 * ppv]
+            if vide.any():
+                cel = (kn == 2) & ~ty["lympho"]
+                bord = cel & (dv <= np.maximum(1.5 * m["diam"], 6.0))
+                if bord.any() and cel.sum() >= N_MIN_K:
+                    rang = np.full(n, -1)
+                    rang[bord] = 0
+                    e = ar_[cel[ar_[:, 0]] & cel[ar_[:, 1]]]
+                    front, r = np.flatnonzero(bord), 0
+                    while len(front):
+                        r += 1
+                        nv = np.concatenate([e[np.isin(e[:, 0], front), 1], e[np.isin(e[:, 1], front), 0]])
+                        nv = np.unique(nv[rang[nv] < 0])
+                        rang[nv] = r
+                        front = nv
+                    rg = rang[rang >= 0]
+                    f["ctx_strates_p50"], f["ctx_strates_p90"] = float(np.median(rg)), float(np.percentile(rg, 90))
+            e = ar_[al[ar_[:, 0]] & al[ar_[:, 1]]]
+            if len(e) >= 3:
+                par = np.real(a2[e[:, 0]] * np.conj(a2[e[:, 1]]))
+                f["ctx_axes_voisins_cos2"] = float(par.mean())
+                lien = np.exp(2j * np.arctan2(cen[e[:, 1], 0] - cen[e[:, 0], 0], cen[e[:, 1], 1] - cen[e[:, 0], 1]))
+                axe = a2[e[:, 0]] + a2[e[:, 1]]
+                cote = np.real(axe / np.maximum(np.abs(axe), 1e-12) * np.conj(lien)) <= -0.5   # lien à > 60° de l'axe
+                grand = m["diam"] * np.sqrt(m["ar"])                                          # grand axe ≈ Ø équivalent × √ar
+                cote &= np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1) <= 0.5 * (grand[e[:, 0]] + grand[e[:, 1]])
+                f["ctx_palissade"] = float(((par >= ALIGNE) & cote).mean())
     return f

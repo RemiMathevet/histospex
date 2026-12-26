@@ -29,8 +29,12 @@ def famille(fam, norm, img, mpp, I0=None, d=None, ref_lame=None):
         import dims_determ as DD
         from semis import etiquettes_noyaux
         d = norm.decompose(img, I0) if d is None else d
-        return DD.regions(norm, img, np.ones(img.shape[:2], int), mpp=mpp, I0=I0, d=d,
-                          noyaux=etiquettes_noyaux(norm, img, mpp, I0, d, ref_lame)[0]).get(1, {})
+        r = DD.regions(norm, img, np.ones(img.shape[:2], int), mpp=mpp, I0=I0, d=d,
+                       noyaux=etiquettes_noyaux(norm, img, mpp, I0, d, ref_lame)[0]).get(1)
+        if r is None:
+            from compartiments import noms_regions
+            return {k: np.nan for k in noms_regions()}
+        return r
     fn, prend_ref = _fn(fam)
     return fn(norm, img, mpp, I0=I0, d=d, **({"ref_lame": ref_lame} if prend_ref else {}))
 

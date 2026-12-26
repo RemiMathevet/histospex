@@ -108,20 +108,21 @@ def _courbure(d, c, mpp):
         d_um = np.array([x for x in D_UM if 1 <= x / mpp <= min(h, w) / 3], float)
         if fib.sum() >= 50 and len(d_um) >= 5:
             R = profil(np.where(fib, u, 0), fib, d_um / mpp)
-            bas = np.nonzero(R < 0.5)[0]
-            if len(bas) == 0:
-                f["persistance_um"] = float(d_um[-1])
-            else:
-                i = bas[0]
-                f["persistance_um"] = float(d_um[0] if i == 0 else
-                                            d_um[i - 1] + (R[i - 1] - 0.5) / (R[i - 1] - R[i]) * (d_um[i] - d_um[i - 1]))
-            f["ondulation_force"], f["ondulation_angle"] = 0.0, 0.0
-            creux = find_peaks(-R, prominence=PROEM)[0]
-            if len(creux):
-                i0 = creux[0]
-                j = i0 + int(np.argmax(R[i0:]))
-                if j > i0 and R[j] - R[i0] >= PROEM:
-                    f["ondulation_periode_um"] = float(d_um[j])
-                    f["ondulation_force"] = float(R[j] - R[i0])
-                    f["ondulation_angle"] = float(np.degrees(0.5 * np.arccos(np.clip(R[i0], -1, 1))))
+            if np.isfinite(R).any():
+                bas = np.nonzero(R < 0.5)[0]
+                if len(bas) == 0:
+                    f["persistance_um"] = float(d_um[-1])
+                else:
+                    i = bas[0]
+                    f["persistance_um"] = float(d_um[0] if i == 0 else
+                                                d_um[i - 1] + (R[i - 1] - 0.5) / (R[i - 1] - R[i]) * (d_um[i] - d_um[i - 1]))
+                f["ondulation_force"], f["ondulation_angle"] = 0.0, 0.0
+                creux = find_peaks(-R, prominence=PROEM)[0]
+                if len(creux):
+                    i0 = creux[0]
+                    j = i0 + int(np.nanargmax(R[i0:]))
+                    if j > i0 and R[j] - R[i0] >= PROEM:
+                        f["ondulation_periode_um"] = float(d_um[j])
+                        f["ondulation_force"] = float(R[j] - R[i0])
+                        f["ondulation_angle"] = float(np.degrees(0.5 * np.arccos(np.clip(R[i0], -1, 1))))
     return f
