@@ -77,7 +77,7 @@ def suivre(B, G, ys, xs, ks, pas, bas, trou, rv):
 
 
 def _sigmo(v, e):
-    return 1 / (1 + np.exp(-v / e))
+    return 1 / (1 + np.exp(np.clip(-v / e, -500.0, 500.0)))
 
 
 def _elast(B, G, od, mpp):
@@ -124,7 +124,9 @@ def lamelles(norm, img, mpp, I0=None, d=None):
         return f
     I0 = norm.I0_target if I0 is None else np.asarray(I0, float)
     od = -np.log10(np.maximum(np.asarray(img, float), 1) / I0)
-    n = np.cross(norm.S_target[:, 0], norm.S_target[:, 1]); n /= np.linalg.norm(n); n *= np.sign(n[2])
+    n = np.cross(norm.S_target[:, 0], norm.S_target[:, 1]); n /= np.linalg.norm(n)
+    if n[2] < 0:
+        n = -n
     C = np.array([crete(od[..., k], mpp) for k in range(3)])
     f["lamelles_elast_mm_mm2"] = _elast(np.minimum(crete(od @ n, mpp), C[0]), G, od, mpp)
     f["lamelles_neutres_part"] = _part(C, G)

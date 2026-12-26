@@ -241,6 +241,6 @@ def test_d4():
 
 if __name__ == "__main__":
     for t in (test_isoles, test_amas_lymphocytes, test_type_lympho_pale, test_vesiculeux, test_cytoplasme_basophile, test_fusiformes,
-              test_allonge_muscle, test_gros_motte, test_pale, test_provenance, test_anneau_ferme, test_d4):
+              test_allonge_muscle, test_gros_motte, test_pale, test_provenance, test_anneau_ferme, test_sombre_motte, test_d4):
         t()
         print("OK", t.__name__)

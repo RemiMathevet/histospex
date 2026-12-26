@@ -49,6 +49,8 @@ def couleur(norm: chroma.CHROMA, img, mask=None, I0=None, mpp=0.5, d=None, rouge
     d = norm.decompose(img) déjà calculé (découpé à img) : évite de le refaire, decompose est par pixel."""
     d = norm.decompose(img, I0) if d is None else d
     m = np.ones(img.shape[:2], bool) if mask is None else np.asarray(mask, bool)
+    if not m.any():
+        raise ValueError("masque vide")
     rouge = masque_hematies(img, ref_lame) if rouge is None else np.asarray(rouge, bool)
     ms = m & ~rouge                                   # pixels du safran : hors hématies
     sang = ms.sum() < 20
@@ -299,6 +301,8 @@ def morpho(norm: chroma.CHROMA, img, mask, I0=None, mpp=0.5, masques=None, ref_l
     d = norm.decompose(img, I0) if d is None else d
     H, E, T = d["H"], d["E"], d["T"]
     m = np.asarray(mask, bool)
+    if not m.any():
+        raise ValueError("masque vide")
     m8 = m.astype(np.uint8)
     a2 = mpp ** 2
     f = {}
@@ -333,9 +337,9 @@ def morpho(norm: chroma.CHROMA, img, mask, I0=None, mpp=0.5, masques=None, ref_l
     # --- classes de pixels (seuils hématie et noyau relatifs à la lame si ref_lame est fourni)
     x = img.astype(np.float32)
     gr, br, rr = x[..., 1] / (x[..., 0] + 1e-6), x[..., 2] / (x[..., 0] + 1e-6), x[..., 0]
-    blanc = T < BLANC_REL * np.median(T[m])
+    blanc = T < BLANC_REL * max(float(np.median(T[m])), 0.0)
     coeur = cv2.erode(m8, _disque(COEUR_UM, mpp)) > 0
-    st_ = coeur & ~blanc if (coeur & ~blanc).sum() > 50 else m & ~blanc
+    st_ = coeur & ~blanc if (coeur & ~blanc).sum() > 50 else (m & ~blanc if (m & ~blanc).any() else m)
     ref_pix = {"GR": float(np.median(gr[st_])), "BR": float(np.median(br[st_])), "R": float(np.median(rr[st_]))}
     rouge = masque_hematies(img, ref_lame)
     bord = cv2.dilate(m8, _disque(BORD_UM, mpp)) > 0
@@ -590,7 +594,7 @@ def regions(norm: chroma.CHROMA, img, labels, mpp=0.5, ref_lame=None, I0=None, d
     L_, a_, b_ = lab_c[..., 0] * (100 / 255), lab_c[..., 1] - 128, lab_c[..., 2] - 128
     brun = ((b_ >= BRUN_B) & (np.degrees(np.arctan2(b_, a_)) >= BRUN_TEINTE)
             & (L_ <= np.median(L_[tissu]) - BRUN_DL) & tissu & ~rouge)
-    pres = cv2.distanceTransform((~nm).astype(np.uint8), cv2.DIST_L2, 5) * mpp <= BRUN_PERI_UM
+    pres = (cv2.distanceTransform((~nm).astype(np.uint8), cv2.DIST_L2, 5) * mpp <= BRUN_PERI_UM) if nm.any() else np.zeros(nm.shape, bool)
     r_px = max(1, int(round(BRUN_PERI_UM / mpp)))
     brun_pres = cv2.dilate(brun.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_px + 1,) * 2)) > 0
     n_brun = np.zeros(lab_n.max() + 1, bool)
