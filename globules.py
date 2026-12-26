@@ -29,10 +29,14 @@ def objets_rouges(im,mpp,I0=np.array([255.,255,255])):
 
 def forme(m,mpp,bras=1.2,seuil=90.):
     """contour lissé (σ 0,35 µm) d'un masque : -> circularité 4πA/P², nombre de spicules (angles < seuil, mesurés à ± bras µm, distants de ≥ 2,5 µm), angle le plus aigu, points des spicules (px)"""
-    c=max(cv2.findContours(cv2.copyMakeBorder(m.astype(np.uint8),1,1,1,1,cv2.BORDER_CONSTANT),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len)[:,0].astype(float)-1
+    ctrs=cv2.findContours(cv2.copyMakeBorder(m.astype(np.uint8),1,1,1,1,cv2.BORDER_CONSTANT),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0]
+    if not ctrs: return np.nan,0,np.nan,[]
+    c=max(ctrs,key=len)[:,0].astype(float)-1
     if len(c)<12: return np.nan,0,np.nan,[]
     q=np.r_[c,c[:1]]; s=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))]*mpp; pas=.1; t=np.arange(0,s[-1],pas); z=np.c_[np.interp(t,s,q[:,0]),np.interp(t,s,q[:,1])]*mpp; z=ndi.gaussian_filter1d(z,.35/pas,axis=0,mode="wrap")
-    P=np.hypot(*(np.roll(z,-1,0)-z).T).sum(); A=.5*np.sum(z[:,0]*np.roll(z[:,1],-1)-z[:,1]*np.roll(z[:,0],-1)); k=int(round(bras/pas)); u,v=np.roll(z,k,0)-z,np.roll(z,-k,0)-z
+    P=np.hypot(*(np.roll(z,-1,0)-z).T).sum(); A=.5*np.sum(z[:,0]*np.roll(z[:,1],-1)-z[:,1]*np.roll(z[:,0],-1))
+    if P<=0: return np.nan,0,np.nan,[]
+    k=int(round(bras/pas)); u,v=np.roll(z,k,0)-z,np.roll(z,-k,0)-z
     an=np.degrees(np.arccos(np.clip((u*v).sum(1)/np.maximum(np.hypot(*u.T)*np.hypot(*v.T),1e-9),-1,1))); convexe=np.sign(A)*(v[:,0]*u[:,1]-v[:,1]*u[:,0])>0; an=np.where(convexe,an,180.); a,pt=an.copy(),[]
     while a.min()<seuil:
         j=int(a.argmin()); pt.append(z[j]/mpp); d=np.abs(np.arange(len(a))-j); a[np.minimum(d,len(a)-d)*pas<2.5]=180.
@@ -54,6 +58,6 @@ def globules(norm, img, mpp, I0=None, d=None):
     if len(G) >= N_MIN:
         ar, ci, sp = np.array(G, float).T
         f["globules_ar_p50"], f["globules_ar_p90"] = (float(np.percentile(ar, q)) for q in (50, 90))
-        f["globules_circ_p10"] = float(np.nanpercentile(ci, 10))
+        f["globules_circ_p10"] = float(np.nanpercentile(ci, 10)) if np.isfinite(ci).any() else np.nan
         f["globules_drepano_part"] = float(((ar >= 1.8) & (ci < 0.75) & np.isin(sp, (1, 2))).mean())
     return f

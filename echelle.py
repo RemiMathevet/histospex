@@ -35,16 +35,16 @@ def de_calib(cal, mu=None):
     stats.mu. ponytail: stats.mu ne vaut que sur l'H&E (48 lames GTEx : rang 3 / stats = 0,95 pour H, 1,18 pour E) ; sur l'HES il
     peut être nul pour H, l'appelant doit alors donner mu."""
     cal = {**cal, "stats": {"sigma": [1.0] * 3, **cal["stats"]}}
-    mu = mu if mu is not None else (cal.get("stats_full") or cal["stats"])["mu"]
-    return Echelle(chroma.CHROMA(cal), gains(mu)), np.array(cal["I0"], float)
+    mu = np.asarray(mu if mu is not None else (cal.get("stats_full") or cal["stats"])["mu"], float)
+    return Echelle(chroma.CHROMA(cal), gains(mu), safran=bool(mu[2] > 1e-6 and mu[2] >= 0.3 * mu[1])), np.array(cal["I0"], float)
 
 
 class Echelle:
     """CHROMA dont decompose() rend des concentrations à l'échelle commune. Le reste passe à la CHROMA d'origine."""
 
-    def __init__(self, norm, g):
+    def __init__(self, norm, g, safran=None):
         self.norm, self.gains = norm, np.asarray(g, float)
-        self.safran = bool(g[2] != g[1])                     # gains() donne g_S = g_E à une lame sans safran
+        self.safran = bool(self.gains[2] != self.gains[1]) if safran is None else bool(safran)
 
     def __getattr__(self, k):
         if k == "norm":                                      # copie ou pickle : pas encore d'attributs

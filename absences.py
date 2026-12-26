@@ -13,6 +13,7 @@ import numpy as np
 import anneaux as AN
 import cercles as CE
 import compartiments as CO
+import courbure as CB
 import energie as EN
 import globules as GL
 import lamelles as LA
@@ -47,9 +48,13 @@ def a_l_echelle(nom, mpp, cote):
         return dans(um[0], 6, 2)
     if n.startswith("cercle_"):
         return dans(um[0], 4, 4) if um else sum(dans(r, 4, 4) for r in CE.RAYONS_UM) > 2
+    if n == "fibres_part":
+        return any(dans(r, 0.7, 8) for r in CB.RHOS_UM)
+    if n == "persistance_um" or n.startswith("ondulation_"):
+        return any(dans(r, 0.7, 8) for r in CB.RHOS_UM) and sum(dans(d, 1, 3) for d in CB.D_UM) >= 5
     if n.startswith("lamelles_"):
         return mpp <= LA.MPP_MAX
-    if n.startswith(("blobs_", "anneaux_", "couronne_")):
+    if n == "concentricite_couches" or n.startswith(("blobs_", "anneaux_", "couronne_")):
         return dans(um[0], AN.R_MIN_PX, 1 / AN.R_MAX_FRAC) if um else any(dans(r, AN.R_MIN_PX, 1 / AN.R_MAX_FRAC) for r in AN.RAYONS_UM)
     if n.startswith("pigment_"):
         return mpp <= PG.MPP_MAX
