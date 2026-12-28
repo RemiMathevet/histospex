@@ -132,7 +132,12 @@ Plus loin :
 - **Comparer aux ViT d'histopathologie.** Une analyse canonique des corrélations (CCA) entre ces mesures et les vecteurs de ces
   modèles, dans les deux sens : ce que les modèles voient et que nous décrivons mal, donc les mesures qui manquent ; et ce que
   veulent dire leurs propres dimensions, avec des mots.
-- **Distiller les mesures dans un ViT.** Un réseau de neurones entraîné à imiter des formules : surtout pour la blague.
+- **Distiller les mesures dans un ViT : essayé, trop approximatif.** Un ViT-S/14 parti de DINOv2-S a appris à rendre ces mesures
+  sur des tuiles synthétiques et des tuiles GTEx, puis a été jugé sur des donneurs GTEx jamais vus (deux graines, 369 à 428 mesures
+  selon le grossissement). R² médian : 0,65 à x5, 0,67 à x10, 0,54 à x20 ; 15 à 30 % des mesures seulement atteignent 0,8. Les parts
+  de vide et de fibres passent bien, comme la densité des noyaux à x10 et x20 ; la texture à l'intérieur des zones fibreuses et la
+  disposition des noyaux entre eux passent mal. Et quand on change la quantité d'éosine ou d'hématoxyline d'une tuile, le réseau ne
+  rend qu'environ 20 % du changement mesuré. Les formules restent la référence.
 
 Pas de date : chaque étape sort quand elle est mesurée sur des données publiques.
 

@@ -129,7 +129,12 @@ Further away:
 - **Compare with histopathology vision transformers.** Canonical correlation analysis (CCA) between these measurements and the
   embeddings of such models, in both directions: what the models see that we describe poorly, hence which measurements are
   missing; and what the models' own dimensions mean, in named terms.
-- **Distill the measurements into a vision transformer.** A neural network trained to imitate formulas: mostly for fun.
+- **Distill the measurements into a vision transformer: tried, too approximate.** A ViT-S/14 initialised from DINOv2-S learned to
+  output these measurements from synthetic and GTEx tiles, and was then judged on unseen GTEx donors (two seeds, 369 to 428
+  measurements depending on magnification). Median R²: 0.65 at x5, 0.67 at x10, 0.54 at x20; only 15 to 30% of the measurements reach
+  0.8. Empty and fibrous area fractions come out well, as does nuclear density at x10 and x20; texture inside fibrous areas and
+  the spatial arrangement of nuclei do not. And when the amount of eosin or hematoxylin in a tile is changed, the network returns
+  only about 20% of the measured change. The formulas remain the reference.
 
 No dates: each item ships once it is measured on public data.
 
